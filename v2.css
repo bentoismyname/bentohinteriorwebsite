@@ -1007,41 +1007,34 @@ a.b--black,button.b--black,.b--black{background:var(--m2d);border-color:var(--m2
 /* the edge position is measured by v2.js so it always lands just above his belt, whatever the phone size or headline length */
 @media (max-width:900px){.hero2__left::before{top:var(--edge,-30px)}}
 
-/* ---------- two ebooks (2026-11-26): the HOME book in the middle, "Before You Buy" slides out to its right.
-   #bookPair is as wide as the open HOME book (2 pages); the pair shifts left so the two closed books sit centred. ---------- */
+/* ---------- two ebooks (2026-11-26, v7): the HOME book in the middle, "Before You Buy" slides out to its right.
+   Both are full books that open and turn. #bookPair is as wide as one open book (2 pages); the second book is laid
+   over it and moved with translate. Only one book is open at a time (classes open-a / open-b from v2.js). ---------- */
 .ebook__pair{--pw:min(17vw,260px,calc(52svh / 1.32));--gap:calc(var(--pw) * .16);--ph:calc(var(--pw) * 1.32);
   position:relative;width:calc(var(--pw) * 2);height:var(--ph);margin:6px auto 14px;
   translate:0 0;transition:translate 1s cubic-bezier(.16,1,.3,1)}
 .ebook__pair .book{--pw:inherit;margin:0;z-index:2}
 .ebook__pair.is-out{translate:calc((var(--pw) * .5 + var(--gap) / 2) * -1) 0}
-.book2{--bd:max(7px,calc(var(--pw) * .024));position:absolute;top:0;left:calc(var(--pw) * .5);width:var(--pw);height:var(--ph);z-index:1;cursor:pointer;outline:none;
-  opacity:0;transform:translateX(0) rotate(0deg);
-  transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .45s ease,filter .3s;
-  filter:drop-shadow(0 28px 34px rgba(0,0,0,.55)) drop-shadow(0 6px 10px rgba(0,0,0,.35))}
-.ebook__pair.is-out .book2{opacity:1;transform:translateX(calc(var(--pw) + var(--gap))) rotate(3deg)}
-.ebook__pair.is-out.is-open .book2{transform:translateX(calc(var(--pw) * 1.5 + var(--gap))) rotate(3deg)}
-@media (hover:hover){
-  .ebook__pair.is-out .book2:hover,.ebook__pair.is-out .book2:focus-visible{filter:drop-shadow(0 36px 44px rgba(0,0,0,.6)) drop-shadow(0 8px 12px rgba(0,0,0,.4));
-    transform:translateX(calc(var(--pw) + var(--gap))) translateY(-8px) rotate(1.5deg)}
-  .ebook__pair.is-out.is-open .book2:hover{transform:translateX(calc(var(--pw) * 1.5 + var(--gap))) translateY(-8px) rotate(1.5deg)}
-}
-.book2::before{content:"";position:absolute;z-index:0;left:0;top:calc(var(--bd) * -1);width:calc(100% + var(--bd));height:calc(100% + var(--bd) * 2);background:#111}
-.book2__pages{position:absolute;inset:0;z-index:1;background:#fff;
-  box-shadow:1px 1px 0 #fbf8f2,2px 2px 0 #e4dccf,3px 3px 0 #faf6ef,4px 4px 0 #e0d7c9,5px 5px 0 #f8f3eb,6px 6px 0 #ddd3c4,7px 7px 0 #f5efe5,8px 8px 0 #d6ccbc}
-.book2__cover{position:absolute;inset:0;z-index:2;overflow:hidden}
-.book2__cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5%;z-index:3;pointer-events:none;
-  background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.06) 60%,rgba(255,255,255,.06))}
-.book2 .bk-cover__mast.book2__mast{font-size:calc(var(--pw) * .15);line-height:.9;top:9%}
+.ebook__pair.is-out.open-b{translate:calc((var(--pw) + var(--gap) / 2) * -1) 0}
+.ebook__pair .book.book2{position:absolute;top:0;left:0;z-index:1;transform:none;translate:0 0;opacity:0;pointer-events:none;
+  transition:translate 1s cubic-bezier(.16,1,.3,1),opacity .45s ease,filter .3s}
+.ebook__pair.is-out .book.book2{opacity:1;pointer-events:auto;translate:calc(var(--pw) + var(--gap)) 0}
+.ebook__pair.is-out.open-a .book.book2,.ebook__pair.is-out.open-b .book.book2{translate:calc(var(--pw) * 1.5 + var(--gap)) 0}
+.ebook__pair.open-b .book.book2{z-index:3}
+.book2 .bk-cover__mast.book2__mast{font-size:calc(var(--pw) * .15);line-height:.9;top:9%;text-transform:uppercase}
 .book2 .book2__lines{top:42%}
-/* phones and small tablets: no room beside the open HOME book, so the second book tucks back behind it while it is open */
+.book2 .bk-pil__list li{padding:.55em 0}
 @media (max-width:900px){
   .ebook__pair{--pw:min(40vw,220px)}
 }
+/* phones and small tablets: no room for an open book beside the other, so the closed one steps away while one is open */
 @media (max-width:760px){
-  .ebook__pair.is-out.is-open{translate:0 0}
-  .ebook__pair.is-out.is-open .book2,.ebook__pair.is-out.is-open .book2:hover{opacity:0;transform:translateX(0) rotate(0deg);pointer-events:none}
+  .ebook__pair.is-out.open-a,.ebook__pair.is-out.open-b{translate:0 0}
+  .ebook__pair.is-out.open-a .book.book2{opacity:0;pointer-events:none;translate:0 0}
+  .ebook__pair.is-out.open-b .book.book2{translate:0 0}
+  .ebook__pair.is-out.open-b .book:not(.book2){opacity:0;pointer-events:none}
 }
-@media (prefers-reduced-motion:reduce){ .ebook__pair,.book2{transition:none} }
+@media (prefers-reduced-motion:reduce){ .ebook__pair,.ebook__pair .book.book2{transition:none} }
 
 /* download list in the pop-up, shown once name and phone are in */
 .ebook-dl{display:flex;flex-direction:column;gap:12px;margin-top:22px}
@@ -1054,5 +1047,20 @@ a.b--black,button.b--black,.b--black{background:var(--m2d);border-color:var(--m2
 .ebook-dl__item i{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--m2d);color:#0a0a0a;padding:10px 14px;border-radius:4px;white-space:nowrap}
 @media (hover:hover){ .ebook-dl__item:hover{border-color:#0a0a0a} .ebook-dl__item:hover i{background:#0a0a0a;color:#fff} }
 .ebook__form[hidden]{display:none}
-.book2 .bk-cover__mast.book2__mast{text-transform:uppercase}
 .ebook__grid--centre .ebook__text{max-width:none;text-wrap:balance}
+
+/* ---------- The Brief card: both ebooks (2026-11-26). HOME on the left, Before You Buy overlapping it on the right,
+   fanned out; on hover they slide in one after the other. ---------- */
+.vc--book .vc__book{--pw:clamp(112px,10vw,150px);left:auto;right:calc(22px + var(--pw) * .82);margin-left:0;top:clamp(26px,2.4vw,38px)}
+.vc--book .vc__book--2{right:22px;top:calc(clamp(26px,2.4vw,38px) + 12px);transform:translateY(-130%) rotate(14deg);transition-delay:.12s}
+.vc a:hover .vc__book{transform:rotate(-7deg)}
+.vc a:hover .vc__book--2{transform:rotate(5deg)}
+.vc__book--2 .bk-cover__mast{font-size:calc(var(--pw) * .15);line-height:.9;text-transform:uppercase;top:10%}
+@media (hover:none){
+  .vc--book .vc__book{transform:rotate(-7deg)}
+  .vc--book .vc__book--2{transform:rotate(5deg)}
+}
+@media (max-width:900px){
+  .vc--book .vc__book{--pw:100px;right:calc(16px + var(--pw) * .82);top:16px}
+  .vc--book .vc__book--2{right:16px;top:26px}
+}

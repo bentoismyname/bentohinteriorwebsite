@@ -288,6 +288,12 @@
       try{ fetch(endpoint,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
         body:JSON.stringify({...data,_subject:'Ebook download: '+data.name,_template:'table'})}).catch(()=>{}); }catch(_){}
     }
+    const sb=window.SB_CONFIG;                                // Supabase: one row per download, read on /admin (sb-config.js)
+    if(sb&&sb.url&&sb.key){
+      try{ fetch(sb.url.replace(/\/$/,'')+'/rest/v1/ebook_downloads',{method:'POST',keepalive:true,
+        headers:{'apikey':sb.key,'Authorization':'Bearer '+sb.key,'Content-Type':'application/json','Prefer':'return=minimal'},
+        body:JSON.stringify({name:data.name,phone:data.phone,source:'Home page'})}).catch(()=>{}); }catch(_){}
+    }
     try{ localStorage.setItem(KEY,'1'); }catch(_){}
     msg.textContent=''; msg.className='ebook__msg';
     unlock(data.name.split(' ')[0]);
@@ -296,54 +302,59 @@
   });
 })();
 
-/* ---------- ebook book (v6, 2026-11-13): slides down onto the table when the section comes in,
-   then each press opens the cover / turns the page / closes it again. No scroll driving. ---------- */
+/* ---------- ebook books (v7, 2026-11-26): the HOME book slides down onto the table when the section comes in,
+   then "Before You Buy" slides out to its right. Each press opens a book's cover / turns the page / closes it.
+   Only one book is open at a time: opening one closes the other. No scroll driving. ---------- */
 (function(){
-  const book=document.getElementById('book'); if(!book) return;
-  const sec=document.getElementById('ebook'), btn=document.getElementById('bookNext');
-  const leaves=[...book.querySelectorAll('.book__leaf')], n=leaves.length;
-  const vid=document.getElementById('bookVideo'), pair=document.getElementById('bookPair');
+  const sec=document.getElementById('ebook'), pair=document.getElementById('bookPair');
+  const els=['book','book2'].map(id=>document.getElementById(id)).filter(Boolean); if(!els.length) return;
   const seg=(a,b,x)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
   const io=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const LABELS=['Open the book','Next page','Close the book'];
-  let state=0, cur=0, vidOn=false;
-  // slide down onto the table once
+  // slide down onto the table once, then the second book slides out
   if('IntersectionObserver' in window && !reduce){
     sec.classList.add('ebook--wait');
     const ob=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ sec.classList.add('ebook--in'); ob.disconnect();
-      if(pair) setTimeout(()=>pair.classList.add('is-out'),1000); } },{threshold:0.25});   // second book slides out once the first has landed
-    ob.observe(sec);                                                         // watch the section: the book itself starts off-screen
+      if(pair) setTimeout(()=>pair.classList.add('is-out'),1000); } },{threshold:0.25});
+    ob.observe(sec);                                                         // watch the section: the books start off-screen
   } else if(pair) pair.classList.add('is-out');
-  function next(){
-    state=(state+1)%(n+1);
-    if(btn) btn.querySelector('span').textContent=LABELS[state];
-    if(pair) pair.classList.toggle('is-open',state>0);                      // the second book moves aside while the first is open
-  }
-  book.addEventListener('click',next);
-  book.tabIndex=0; book.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); next(); } });
-  if(btn) btn.addEventListener('click',next);
-  function paint(){
-    leaves.forEach((lf,i)=>{
-      const f=io(seg(i/n,(i+1)/n,cur));
-      lf.style.setProperty('--f',f.toFixed(4));
-      lf.style.setProperty('--lift',(Math.sin(f*Math.PI)*24).toFixed(2));
-      lf.style.zIndex=f<0.5?10+(n-i):10+i;
-    });
-    book.style.setProperty('--open',io(seg(0,1/n*0.85,cur)).toFixed(4));
-    if(vid){
-      const f0=+leaves[0].style.getPropertyValue('--f'), f1=leaves[1]?+leaves[1].style.getPropertyValue('--f'):0;
-      const show=f0>0.5&&f1<0.5;
-      if(show!==vidOn){ vidOn=show; if(show){ const p=vid.play(); if(p&&p.catch) p.catch(()=>{}); } else vid.pause(); }
+  const books=els.map((book,k)=>{
+    const leaves=[...book.querySelectorAll('.book__leaf')], n=leaves.length;
+    const vid=book.querySelector('video');
+    const b={state:0,cur:0,vidOn:false};
+    b.set=s=>{ b.state=s;
+      if(pair){ pair.classList.toggle(k?'open-b':'open-a',s>0); } };
+    function paint(){
+      leaves.forEach((lf,i)=>{
+        const f=io(seg(i/n,(i+1)/n,b.cur));
+        lf.style.setProperty('--f',f.toFixed(4));
+        lf.style.setProperty('--lift',(Math.sin(f*Math.PI)*24).toFixed(2));
+        lf.style.zIndex=f<0.5?10+(n-i):10+i;
+      });
+      book.style.setProperty('--open',io(seg(0,1/n*0.85,b.cur)).toFixed(4));
+      if(vid){
+        const f0=+leaves[0].style.getPropertyValue('--f'), f1=leaves[1]?+leaves[1].style.getPropertyValue('--f'):0;
+        const show=f0>0.5&&f1<0.5;
+        if(show!==b.vidOn){ b.vidOn=show; if(show){ const p=vid.play(); if(p&&p.catch) p.catch(()=>{}); } else vid.pause(); }
+      }
     }
-  }
-  function tick(){
-    requestAnimationFrame(tick);
-    const target=state/n;
-    if(Math.abs(target-cur)<0.0005){ if(cur!==target){ cur=target; paint(); } return; }
-    cur+=(target-cur)*(reduce?1:0.075); paint();
-  }
-  paint(); requestAnimationFrame(tick);
+    function tick(){
+      requestAnimationFrame(tick);
+      const target=b.state/n;
+      if(Math.abs(target-b.cur)<0.0005){ if(b.cur!==target){ b.cur=target; paint(); } return; }
+      b.cur+=(target-b.cur)*(reduce?1:0.075); paint();
+    }
+    b.next=()=>{
+      if(k && pair && !pair.classList.contains('is-out')) return;           // still tucked behind the first book
+      const s=(b.state+1)%(n+1);
+      if(s>0) books.forEach(o=>{ if(o!==b&&o.state) o.set(0); });            // close the other book
+      b.set(s);
+    };
+    book.addEventListener('click',b.next);
+    book.tabIndex=0; book.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); b.next(); } });
+    paint(); requestAnimationFrame(tick);
+    return b;
+  });
 })();
 
 /* ---------- ebook sign-up pop-up ---------- */
@@ -352,8 +363,6 @@
   const show=()=>{ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); const f=dlg.querySelector('input[name=name]'); if(f) setTimeout(()=>f.focus(),60); };
   const hide=()=>{ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
   open.addEventListener('click',show);
-  const b2=document.getElementById('book2');                                // pressing the second book opens the pop-up too
-  if(b2){ b2.addEventListener('click',show); b2.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(); } }); }
   document.getElementById('ebookClose').addEventListener('click',hide);
   dlg.addEventListener('click',e=>{ const r=dlg.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) hide(); });   // click outside closes
   document.querySelectorAll('a[href="#ebook"]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); show(); }));   // "Get the free ebook" links open it too

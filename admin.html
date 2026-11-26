@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Benjamin Toh</title>
+<link rel="icon" href="assets/bt-monogram.png">
+<style>
+  :root{--ink:#0a0a0a;--g5:#6b6b6b;--line:#e4e4e4;--soft:#f6f6f4;--m2d:#E37F32;--bad:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,40px);border-bottom:1px solid var(--line)}
+  header img{height:30px;width:auto;display:block}
+  main{width:min(1000px,calc(100% - 32px));margin:0 auto;padding:clamp(28px,5vw,56px) 0 80px}
+  h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--g5);margin:0 0 28px}
+  .lab{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--m2d);margin:0 0 10px}
+  .card{max-width:420px;border:1px solid var(--line);border-radius:6px;padding:28px}
+  label{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 18px}
+  input{display:block;width:100%;margin-top:6px;padding:11px 12px;font:inherit;border:1px solid #cfcfcf;border-radius:4px;background:#fff}
+  input:focus{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}
+  button,.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    border:1px solid var(--m2d);background:var(--m2d);color:var(--ink);border-radius:4px;cursor:pointer;text-decoration:none}
+  button:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+  button.ghost{background:transparent;border-color:#cfcfcf}
+  button.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+  button.x{padding:6px 10px;font-size:11px;background:transparent;border-color:transparent;color:var(--g5)}
+  button.x:hover{color:var(--bad);border-color:var(--bad);background:transparent}
+  button:disabled{opacity:.5;cursor:default}
+  .msg{min-height:1.5em;margin:12px 0 0;font-size:13.5px;color:var(--bad)}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 18px}
+  .bar input{width:min(320px,100%);margin:0}
+  .stats{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px}
+  .stat{flex:1 1 150px;background:var(--soft);border-radius:6px;padding:16px 18px}
+  .stat b{display:block;font-size:28px;line-height:1.1}
+  .stat span{font-size:12px;color:var(--g5);letter-spacing:.06em;text-transform:uppercase}
+  .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+  table{width:100%;border-collapse:collapse;min-width:560px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--g5);background:var(--soft)}
+  tr:last-child td{border-bottom:0}
+  td a{color:inherit}
+  .empty{padding:28px 14px;color:var(--g5);text-align:center}
+  .spacer{flex:1}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<header>
+  <a href="./"><img src="assets/bt-wordmark-text.png" alt="Benjamin Toh"></a>
+  <button class="ghost" id="out" type="button" hidden>Log out</button>
+</header>
+<main>
+  <p class="lab">Admin</p>
+  <h1>Ebook downloads</h1>
+  <p class="sub">Everyone who left their name and phone number to download the ebooks.</p>
+
+  <p class="msg" id="setup" hidden>The website is not connected to Supabase yet. Fill in sb-config.js first.</p>
+
+  <!-- log in -->
+  <form class="card" id="login" hidden novalidate>
+    <label>Email<input type="email" name="email" autocomplete="username" required></label>
+    <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+    <button type="submit">Log in</button>
+    <p class="msg" id="loginMsg" role="status" aria-live="polite"></p>
+  </form>
+
+  <!-- the list -->
+  <section id="list" hidden>
+    <div class="stats">
+      <div class="stat"><b id="sTotal">0</b><span>Total</span></div>
+      <div class="stat"><b id="sWeek">0</b><span>Last 7 days</span></div>
+      <div class="stat"><b id="sToday">0</b><span>Today</span></div>
+    </div>
+    <div class="bar">
+      <input type="search" id="q" placeholder="Search name or phone" aria-label="Search name or phone">
+      <span class="spacer"></span>
+      <button class="ghost" id="refresh" type="button">Refresh</button>
+      <button id="csv" type="button">Download list (CSV)</button>
+    </div>
+    <div class="wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>From</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="msg" id="listMsg" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<script src="sb-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const cfg=window.SB_CONFIG||{};
+  if(!cfg.url||!cfg.key||!window.supabase){ $('setup').hidden=false; return; }
+  const db=window.supabase.createClient(cfg.url,cfg.key);
+  let all=[];
+
+  const fmt=d=>new Date(d).toLocaleString('en-SG',{timeZone:'Asia/Singapore',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const tel=p=>'tel:'+String(p).replace(/[^\d+]/g,'');
+
+  function show(signedIn){
+    $('login').hidden=signedIn; $('list').hidden=!signedIn; $('out').hidden=!signedIn;
+    if(signedIn) load();
+  }
+
+  async function load(){
+    $('listMsg').textContent='Loading...';
+    const {data,error}=await db.from('ebook_downloads').select('id,created_at,name,phone,source').order('created_at',{ascending:false}).limit(10000);
+    if(error){ $('listMsg').textContent='Could not load the list: '+error.message; return; }
+    all=data||[]; $('listMsg').textContent='';
+    const now=Date.now(), day=864e5, sgToday=new Date().toLocaleDateString('en-SG',{timeZone:'Asia/Singapore'});
+    $('sTotal').textContent=all.length;
+    $('sWeek').textContent=all.filter(r=>now-new Date(r.created_at)<7*day).length;
+    $('sToday').textContent=all.filter(r=>new Date(r.created_at).toLocaleDateString('en-SG',{timeZone:'Asia/Singapore'})===sgToday).length;
+    draw();
+  }
+
+  function rowsShown(){
+    const q=$('q').value.trim().toLowerCase();
+    return q?all.filter(r=>(r.name+' '+r.phone).toLowerCase().includes(q)):all;
+  }
+
+  function draw(){
+    const rows=rowsShown();
+    $('rows').innerHTML=rows.length?rows.map(r=>'<tr><td>'+esc(fmt(r.created_at))+'</td><td>'+esc(r.name)+'</td><td><a href="'+esc(tel(r.phone))+'">'+esc(r.phone)+'</a></td><td>'+esc(r.source)+'</td>'
+      +'<td><button class="x" type="button" data-id="'+r.id+'">Delete</button></td></tr>').join('')
+      :'<tr><td colspan="5" class="empty">'+(all.length?'No match.':'No downloads yet.')+'</td></tr>';
+  }
+
+  $('rows').addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-id]'); if(!b) return;
+    const r=all.find(x=>String(x.id)===b.dataset.id);
+    if(!confirm('Delete '+(r?r.name:'this entry')+' from the list? This cannot be undone.')) return;
+    b.disabled=true;
+    const {error}=await db.from('ebook_downloads').delete().eq('id',b.dataset.id);
+    if(error){ b.disabled=false; $('listMsg').textContent='Could not delete: '+error.message; return; }
+    load();
+  });
+
+  $('q').addEventListener('input',draw);
+  $('refresh').addEventListener('click',load);
+
+  $('csv').addEventListener('click',()=>{
+    const cell=v=>{ let s=String(v==null?'':v); if(/^[=+\-@]/.test(s)) s="'"+s; return '"'+s.replace(/"/g,'""')+'"'; };
+    const lines=[['Date','Name','Phone','From'].map(cell).join(',')].concat(rowsShown().map(r=>[fmt(r.created_at),r.name,r.phone,r.source].map(cell).join(',')));
+    const blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download='ebook-downloads-'+new Date().toISOString().slice(0,10)+'.csv';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  });
+
+  $('login').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const f=e.target.elements, btn=e.target.querySelector('button');
+    $('loginMsg').textContent=''; btn.disabled=true;
+    const {error}=await db.auth.signInWithPassword({email:f.email.value.trim(),password:f.password.value});
+    btn.disabled=false;
+    if(error){ $('loginMsg').textContent='That email and password did not work.'; return; }
+    f.password.value='';
+  });
+
+  $('out').addEventListener('click',()=>db.auth.signOut());
+  db.auth.onAuthStateChange((_ev,session)=>show(!!session));
+  db.auth.getSession().then(({data})=>show(!!(data&&data.session)));
+})();
+</script>
+</body>
+</html>

@@ -130,12 +130,12 @@
           <span class="vc__link">Enquire <i aria-hidden="true">→</i></span>
         </a></li>
         <li class="vc vc--book" data-rv><a href="#ebook">
-          <span class="vc__bg" aria-hidden="true"><img src="assets/ebook/table.jpg" alt="" loading="lazy"></span><span class="vc__book" aria-hidden="true"><span class="bk-cover vc__cover"><span class="bk-cover__ph"></span><span class="bk-cover__top">The homeowner’s guide · Vol. 01</span><span class="bk-cover__mast">HOME</span><span class="bk-cover__by">By Benjamin Toh</span></span></span>
+          <span class="vc__bg" aria-hidden="true"><img src="assets/ebook/table.jpg" alt="" loading="lazy"></span><span class="vc__book" aria-hidden="true"><span class="bk-cover vc__cover"><span class="bk-cover__ph"></span><span class="bk-cover__top">The homeowner’s guide · Vol. 01</span><span class="bk-cover__mast">HOME</span><span class="bk-cover__by">By Benjamin Toh</span></span></span><span class="vc__book vc__book--2" aria-hidden="true"><span class="bk-cover vc__cover"><span class="bk-cover__ph" style="background-image:url(assets/projects/curved-minimalist-bto.jpg)"></span><span class="bk-cover__top">The homeowner’s guide · Vol. 02</span><span class="bk-cover__mast">Before<br>you buy</span><span class="bk-cover__by">By Benjamin Toh</span></span></span>
           <p class="vc__cat">Education</p>
           <h3 class="vc__name">The Brief</h3>
           <p class="vc__role">Founder · Lead educator</p>
           <p class="vc__text">Seminars and guides for homeowners. A practitioner programme for designers.</p>
-          <span class="vc__link">Get the free ebook <i aria-hidden="true">→</i></span>
+          <span class="vc__link">Get the free ebooks <i aria-hidden="true">→</i></span>
         </a></li>
         <li class="vc" data-rv><a href="#contact">
           <span class="vc__bg" aria-hidden="true"><img src="assets/shop/coffee-table-set.jpg" alt="" loading="lazy"></span>
@@ -197,16 +197,33 @@
               </div>
             </div>
           </div>
-          <!-- second ebook (2026-11-26): slides out to the right of the HOME book; pressing it opens the download pop-up -->
-          <div class="book2" id="book2" role="button" tabindex="0" aria-label="Before You Buy, the second free ebook. Press to download it">
-            <div class="book2__pages" aria-hidden="true"></div>
-            <div class="book2__cover bk-cover">
-              <div class="bk-cover__ph" style="background-image:url(assets/projects/curved-minimalist-bto.jpg)"></div>
-              <p class="bk-cover__top">The homeowner’s guide · Vol. 02</p>
-              <p class="bk-cover__mast book2__mast">Before<br>you buy</p>
-              <ul class="bk-cover__lines book2__lines"><li><b>B</b>Budget</li><li><b>T</b>Timeline</li><li><b>P</b>Property condition</li></ul>
-              <span class="bk-cover__sticker">Free<br>ebook</span>
-              <p class="bk-cover__by">By Benjamin Toh<small>Designer · Founder of M2D</small></p>
+          <!-- second ebook (2026-11-26): slides out to the right of the HOME book, then opens and turns like it.
+               Pages written from the Before You Buy PDF. -->
+          <div class="book book--big book--mag book2" id="book2" role="button" aria-label="The Before You Buy ebook. Press to open it and turn the page. Inside: Budget, Timeline, Property condition and five warning signs">
+            <div class="book__inner">
+              <div class="book__board book__board--l" aria-hidden="true"></div>
+              <div class="book__board" aria-hidden="true"></div>
+              <div class="book__base book__base--l"><div class="bk-pg"></div></div>
+              <div class="book__base"><div class="bk-pg bk-pg--photo" style="background-image:url(assets/projects/embracing-serenity.jpg)"><div class="bk-pull"><p>Love the home. Understand the work.</p><small>Before You Buy · Vol. 02</small></div></div></div>
+              <div class="book__leaf book__leaf--cover" data-i="0">
+                <div class="book__face book__front book__cover bk-cover">
+                  <div class="bk-cover__ph" style="background-image:url(assets/projects/curved-minimalist-bto.jpg)"></div>
+                  <p class="bk-cover__top">The homeowner’s guide · Vol. 02</p>
+                  <p class="bk-cover__mast book2__mast">Before<br>you buy</p>
+                  <ul class="bk-cover__lines book2__lines"><li><b>B</b>Budget</li><li><b>T</b>Timeline</li><li><b>P</b>Property condition</li></ul>
+                  <span class="bk-cover__sticker">Free<br>ebook</span>
+                  <p class="bk-cover__by">By Benjamin Toh<small>Designer · Founder of M2D</small></p>
+                </div>
+                <div class="book__face book__back book__inside"><div class="book__pagewrap"><div class="bk-pg bk-pg--photo" style="background-image:url(assets/projects/hotel-at-home.jpg)"><div class="bk-pull"><p>Choose the home that fits your life now.</p><small>Start here</small></div></div></div></div>
+              </div>
+              <div class="book__leaf" data-i="1">
+                <div class="book__face book__front"><div class="bk-pg"><div class="bk-pil"><p class="bk-pil__kick">Pillar 01 of 03</p><p class="bk-pil__big">B</p><p class="bk-pil__ttl">Budget</p><p class="bk-pil__q">Know your limit before you view.</p><p class="bk-pil__lead">Your purchase budget and renovation budget are not the same thing.</p><ul class="bk-pil__list"><li><b>01</b>Essential: leaks, safety, wiring</li><li><b>02</b>Important: layout and fittings</li><li><b>03</b>Optional: decorative upgrades</li></ul></div></div></div>
+                <div class="book__face book__back"><div class="bk-pg"><div class="bk-pil"><p class="bk-pil__kick">Pillar 02 of 03</p><p class="bk-pil__big">T</p><p class="bk-pil__ttl">Timeline</p><p class="bk-pil__q">Keys are not move-in day.</p><p class="bk-pil__lead">Plan backward from the date you must move in.</p><ul class="bk-pil__list"><li><b>01</b>Access, drawings and approvals</li><li><b>02</b>Renovation works</li><li><b>03</b>Testing, cleaning, moving in</li></ul></div></div></div>
+              </div>
+              <div class="book__leaf" data-i="2">
+                <div class="book__face book__front"><div class="bk-pg"><div class="bk-pil"><p class="bk-pil__kick">Pillar 03 of 03</p><p class="bk-pil__big">P</p><p class="bk-pil__ttl">Property condition</p><p class="bk-pil__q">What can stay?</p><p class="bk-pil__lead">Not every imperfect home needs a full renovation.</p><ul class="bk-pil__list"><li><b>01</b>Water stains, leaks or damp</li><li><b>02</b>Kitchen and bathrooms usable?</li><li><b>03</b>Will one change affect other rooms?</li></ul></div></div></div>
+                <div class="book__face book__back"><div class="bk-pg"><div class="bk-pil"><p class="bk-pil__kick">Viewing checklist</p><p class="bk-pil__big">5</p><p class="bk-pil__ttl">Warning signs</p><p class="bk-pil__q">Check these before you sign.</p><ul class="bk-pil__list"><li><b>01</b>Your deadline is already tight</li><li><b>02</b>The works are hard to define</li><li><b>03</b>Several major trades are needed</li><li><b>04</b>The purchase uses up your renovation funds</li><li><b>05</b>You are relying on guesses</li></ul></div></div></div>
+              </div>
             </div>
           </div>
           </div>
@@ -328,6 +345,7 @@
 
 <a class="wa" href="https://wa.me/6598221113" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
+<script src="sb-config.js"></script>
 <script src="v2.js"></script>
 <script src="shutter.js"></script>
 </body>
