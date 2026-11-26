@@ -43,6 +43,11 @@
   td a{color:inherit}
   .empty{padding:28px 14px;color:var(--g5);text-align:center}
   .spacer{flex:1}
+  .ck{width:44px;padding-right:0}
+  .ck input{width:18px;height:18px;margin:0;accent-color:var(--ink);cursor:pointer}
+  tr.sel td{background:#fff7f0}
+  button.del{background:#fff;border-color:var(--bad);color:var(--bad)}
+  button.del:hover{background:var(--bad);border-color:var(--bad);color:#fff}
   [hidden]{display:none !important}
 </style>
 </head>
@@ -76,12 +81,13 @@
     <div class="bar">
       <input type="search" id="q" placeholder="Search name or phone" aria-label="Search name or phone">
       <span class="spacer"></span>
+      <button class="del" id="delSel" type="button" hidden>Delete selected</button>
       <button class="ghost" id="refresh" type="button">Refresh</button>
       <button id="csv" type="button">Download list (CSV)</button>
     </div>
     <div class="wrap">
       <table>
-        <thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>From</th><th></th></tr></thead>
+        <thead><tr><th class="ck"><input type="checkbox" id="all" aria-label="Select all"></th><th>Date</th><th>Name</th><th>Phone</th><th>From</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -125,21 +131,52 @@
     return q?all.filter(r=>(r.name+' '+r.phone).toLowerCase().includes(q)):all;
   }
 
-  function draw(){
-    const rows=rowsShown();
-    $('rows').innerHTML=rows.length?rows.map(r=>'<tr><td>'+esc(fmt(r.created_at))+'</td><td>'+esc(r.name)+'</td><td><a href="'+esc(tel(r.phone))+'">'+esc(r.phone)+'</a></td><td>'+esc(r.source)+'</td>'
-      +'<td><button class="x" type="button" data-id="'+r.id+'">Delete</button></td></tr>').join('')
-      :'<tr><td colspan="5" class="empty">'+(all.length?'No match.':'No downloads yet.')+'</td></tr>';
+  const picked=new Set();                                   // ids ticked for "Delete selected"
+  function syncPick(){
+    const shown=rowsShown().map(r=>String(r.id));
+    [...picked].forEach(id=>{ if(!all.some(r=>String(r.id)===id)) picked.delete(id); });
+    const n=shown.filter(id=>picked.has(id)).length;
+    $('delSel').hidden=!picked.size; $('delSel').textContent='Delete selected ('+picked.size+')';
+    $('all').checked=shown.length>0&&n===shown.length; $('all').indeterminate=n>0&&n<shown.length;
   }
 
-  $('rows').addEventListener('click',async e=>{
+  function draw(){
+    const rows=rowsShown();
+    $('rows').innerHTML=rows.length?rows.map(r=>{ const on=picked.has(String(r.id));
+      return '<tr'+(on?' class="sel"':'')+'><td class="ck"><input type="checkbox" data-pick="'+r.id+'"'+(on?' checked':'')+' aria-label="Select '+esc(r.name)+'"></td>'
+      +'<td>'+esc(fmt(r.created_at))+'</td><td>'+esc(r.name)+'</td><td><a href="'+esc(tel(r.phone))+'">'+esc(r.phone)+'</a></td><td>'+esc(r.source)+'</td>'
+      +'<td><button class="x" type="button" data-id="'+r.id+'">Delete</button></td></tr>'; }).join('')
+      :'<tr><td colspan="6" class="empty">'+(all.length?'No match.':'No downloads yet.')+'</td></tr>';
+    syncPick();
+  }
+
+  async function remove(ids,label){
+    if(!ids.length) return;
+    if(!confirm('Delete '+label+' from the list? This cannot be undone.')) return;
+    $('listMsg').textContent='Deleting...';
+    const {error}=await db.from('ebook_downloads').delete().in('id',ids);
+    if(error){ $('listMsg').textContent='Could not delete: '+error.message; return; }
+    ids.forEach(id=>picked.delete(String(id)));
+    await load();
+    $('listMsg').textContent=(ids.length===1?'1 entry':ids.length+' entries')+' deleted.';
+  }
+
+  $('rows').addEventListener('click',e=>{
     const b=e.target.closest('button[data-id]'); if(!b) return;
     const r=all.find(x=>String(x.id)===b.dataset.id);
-    if(!confirm('Delete '+(r?r.name:'this entry')+' from the list? This cannot be undone.')) return;
-    b.disabled=true;
-    const {error}=await db.from('ebook_downloads').delete().eq('id',b.dataset.id);
-    if(error){ b.disabled=false; $('listMsg').textContent='Could not delete: '+error.message; return; }
-    load();
+    remove([b.dataset.id],r?r.name:'this entry');
+  });
+  $('rows').addEventListener('change',e=>{
+    const c=e.target.closest('input[data-pick]'); if(!c) return;
+    c.checked?picked.add(c.dataset.pick):picked.delete(c.dataset.pick);
+    c.closest('tr').classList.toggle('sel',c.checked); syncPick();
+  });
+  $('all').addEventListener('change',e=>{
+    rowsShown().forEach(r=>e.target.checked?picked.add(String(r.id)):picked.delete(String(r.id)));
+    draw();
+  });
+  $('delSel').addEventListener('click',()=>{
+    const ids=[...picked]; remove(ids,ids.length===1?'1 entry':ids.length+' entries');
   });
 
   $('q').addEventListener('input',draw);
