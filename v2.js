@@ -261,31 +261,38 @@
 /* ---------- ebook signup ---------- */
 (function(){
   const form=document.getElementById('ebookForm'); if(!form) return;
-  const msg=document.getElementById('ebookMsg');
-  form.addEventListener('submit',async e=>{
+  /* 2026-11-26: name + phone number unlock both PDFs. The details are also sent to the form service
+     (data-endpoint) without waiting for it, so the download never depends on it. Once unlocked,
+     this browser remembers it and the pop-up goes straight to the downloads. */
+  const msg=document.getElementById('ebookMsg'), dl=document.getElementById('ebookDl');
+  const ttl=document.getElementById('ebookModalTitle'), txt=document.getElementById('ebookModalText');
+  const KEY='bt_ebooks';
+  const unlock=first=>{
+    form.hidden=true; dl.hidden=false;
+    ttl.textContent='Your ebooks are ready.';
+    txt.textContent=(first?'Thank you, '+first+'. ':'')+'Tap each one to download it.';
+  };
+  try{ const v=localStorage.getItem(KEY); if(v) unlock(''); }catch(_){}
+  form.addEventListener('submit',e=>{
     e.preventDefault();
     const f=form.elements, bad=[];
     const mark=(el,ok)=>{el.closest('.field').classList.toggle('is-bad',!ok); if(!ok) bad.push(el);};
+    const phone=f.phone.value.trim(), digits=phone.replace(/\D/g,'');
     mark(f.name, f.name.value.trim().length>1);
-    mark(f.house, !!f.house.value);
-    mark(f.email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()));
-    if(bad.length){ msg.className='ebook__msg is-bad'; msg.textContent='Please fill in the highlighted fields.'; bad[0].focus(); return; }
+    mark(f.phone, /^[+\d\s().-]+$/.test(phone) && digits.length>=8 && digits.length<=15);
+    if(bad.length){ msg.className='ebook__msg is-bad'; msg.textContent='Please fill in your name and a phone number.'; bad[0].focus(); return; }
     if(f.company.value) return;                               // honeypot: bots fill hidden fields
-    const data={name:f.name.value.trim(),house:f.house.value,email:f.email.value.trim()};
-    const endpoint=form.dataset.endpoint;                     // FormSubmit: emails each request to Benjamin at bentohint@gmail.com
-    const btn=form.querySelector('button[type=submit]'); btn.disabled=true;
-    try{
-      if(endpoint){
-        const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-          body:JSON.stringify({...data,_subject:'Ebook request: '+data.name,_template:'table'})});
-        const j=await r.json().catch(()=>({}));
-        if(!r.ok||String(j.success)!=='true') throw new Error(j.message||r.status);
-      }
-      msg.className='ebook__msg is-ok';
-      msg.textContent='Thank you, '+data.name.split(' ')[0]+'. Benjamin will send the ebook to '+data.email+'.';
-      form.reset();
-    }catch(err){ msg.className='ebook__msg is-bad'; msg.textContent='Sorry, that did not go through. Please try again or email bentohint@gmail.com.'; }
-    finally{ btn.disabled=false; }
+    const data={name:f.name.value.trim(),phone};
+    const endpoint=form.dataset.endpoint;
+    if(endpoint){
+      try{ fetch(endpoint,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({...data,_subject:'Ebook download: '+data.name,_template:'table'})}).catch(()=>{}); }catch(_){}
+    }
+    try{ localStorage.setItem(KEY,'1'); }catch(_){}
+    msg.textContent=''; msg.className='ebook__msg';
+    unlock(data.name.split(' ')[0]);
+    form.reset();
+    const a=dl.querySelector('a'); if(a) a.focus();
   });
 })();
 
@@ -295,7 +302,7 @@
   const book=document.getElementById('book'); if(!book) return;
   const sec=document.getElementById('ebook'), btn=document.getElementById('bookNext');
   const leaves=[...book.querySelectorAll('.book__leaf')], n=leaves.length;
-  const vid=document.getElementById('bookVideo');
+  const vid=document.getElementById('bookVideo'), pair=document.getElementById('bookPair');
   const seg=(a,b,x)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
   const io=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -304,12 +311,14 @@
   // slide down onto the table once
   if('IntersectionObserver' in window && !reduce){
     sec.classList.add('ebook--wait');
-    const ob=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ sec.classList.add('ebook--in'); ob.disconnect(); } },{threshold:0.25});
+    const ob=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ sec.classList.add('ebook--in'); ob.disconnect();
+      if(pair) setTimeout(()=>pair.classList.add('is-out'),1000); } },{threshold:0.25});   // second book slides out once the first has landed
     ob.observe(sec);                                                         // watch the section: the book itself starts off-screen
-  }
+  } else if(pair) pair.classList.add('is-out');
   function next(){
     state=(state+1)%(n+1);
     if(btn) btn.querySelector('span').textContent=LABELS[state];
+    if(pair) pair.classList.toggle('is-open',state>0);                      // the second book moves aside while the first is open
   }
   book.addEventListener('click',next);
   book.tabIndex=0; book.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); next(); } });
@@ -343,6 +352,8 @@
   const show=()=>{ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); const f=dlg.querySelector('input[name=name]'); if(f) setTimeout(()=>f.focus(),60); };
   const hide=()=>{ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
   open.addEventListener('click',show);
+  const b2=document.getElementById('book2');                                // pressing the second book opens the pop-up too
+  if(b2){ b2.addEventListener('click',show); b2.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(); } }); }
   document.getElementById('ebookClose').addEventListener('click',hide);
   dlg.addEventListener('click',e=>{ const r=dlg.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) hide(); });   // click outside closes
   document.querySelectorAll('a[href="#ebook"]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); show(); }));   // "Get the free ebook" links open it too

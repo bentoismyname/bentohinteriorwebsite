@@ -161,10 +161,11 @@
       <div class="ebook__stage">
         <div class="wrap ebook__grid ebook__grid--centre">
           <div class="ebook__copy">
-            <p class="eyebrow">Free ebook</p>
-            <h2 class="h2">Planning a home? Start with the guide.</h2>
-            <p class="ebook__text">Four pillars, one home. Tap the book to open it.</p>
+            <p class="eyebrow">Free ebooks</p>
+            <h2 class="h2">Planning a home? Start with the guides.</h2>
+            <p class="ebook__text">Two free guides: The HOME Method and Before You Buy.</p>
           </div>
+          <div class="ebook__pair" id="bookPair">
           <div class="book book--big book--mag" id="book" role="button" aria-label="The HOME ebook. Press to open it and turn the page. Inside: the M2D home video and the four pillars, Habits, Organisation, Measurements and Execution">
             <div class="book__inner" id="bookInner">
               <div class="book__board book__board--l" aria-hidden="true"></div>
@@ -196,8 +197,21 @@
               </div>
             </div>
           </div>
+          <!-- second ebook (2026-11-26): slides out to the right of the HOME book; pressing it opens the download pop-up -->
+          <div class="book2" id="book2" role="button" tabindex="0" aria-label="Before You Buy, the second free ebook. Press to download it">
+            <div class="book2__pages" aria-hidden="true"></div>
+            <div class="book2__cover bk-cover">
+              <div class="bk-cover__ph" style="background-image:url(assets/projects/curved-minimalist-bto.jpg)"></div>
+              <p class="bk-cover__top">The homeowner’s guide · Vol. 02</p>
+              <p class="bk-cover__mast book2__mast">Before<br>you buy</p>
+              <ul class="bk-cover__lines book2__lines"><li><b>B</b>Budget</li><li><b>T</b>Timeline</li><li><b>P</b>Property condition</li></ul>
+              <span class="bk-cover__sticker">Free<br>ebook</span>
+              <p class="bk-cover__by">By Benjamin Toh<small>Designer · Founder of M2D</small></p>
+            </div>
+          </div>
+          </div>
           <div class="ebook__ctas">
-            <button type="button" class="btn btn--solid ebook__open" id="ebookOpen">Get the free ebook <span aria-hidden="true">→</span></button>
+            <button type="button" class="btn btn--solid ebook__open" id="ebookOpen">Get the free ebooks <span aria-hidden="true">→</span></button>
           </div>
         </div>
       </div>
@@ -207,26 +221,22 @@
   <!-- sign-up pop-up for the ebook -->
   <dialog class="ebook-modal" id="ebookModal" aria-labelledby="ebookModalTitle">
     <button type="button" class="ebook-modal__close" id="ebookClose" aria-label="Close">×</button>
-    <p class="eyebrow">Free ebook</p>
-    <h3 class="ebook-modal__title" id="ebookModalTitle">Get the HOME guide in your inbox.</h3>
-    <p class="ebook-modal__text">Tell me where you are in your journey and I will send the ebook straight to you.</p>
+    <p class="eyebrow">Free ebooks</p>
+    <h3 class="ebook-modal__title" id="ebookModalTitle">Download both guides.</h3>
+    <p class="ebook-modal__text" id="ebookModalText">Leave your name and phone number, and both ebooks are yours to download.</p>
       <form class="ebook__form" id="ebookForm" novalidate data-endpoint="https://formsubmit.co/ajax/bentohint@gmail.com">
       <label class="field"><span class="field__label">Name</span>
       <input type="text" name="name" autocomplete="name" required></label>
-      <label class="field"><span class="field__label">Will you be getting a house in future?</span>
-      <select name="house" required>
-      <option value="" selected disabled>Select one</option>
-      <option>Yes, within the next year</option>
-      <option>Yes, in one to three years</option>
-      <option>I already have one</option>
-      <option>Not sure yet</option>
-      </select></label>
-      <label class="field"><span class="field__label">Email address</span>
-      <input type="email" name="email" autocomplete="email" required></label>
+      <label class="field"><span class="field__label">Phone number</span>
+      <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></label>
       <input type="text" name="company" class="field__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn--solid" type="submit">Send me the ebook <span aria-hidden="true">→</span></button>
+      <button class="btn btn--solid" type="submit">Get the ebooks <span aria-hidden="true">→</span></button>
       <p class="ebook__msg" id="ebookMsg" role="status" aria-live="polite"></p>
       </form>
+      <div class="ebook-dl" id="ebookDl" hidden>
+        <a class="ebook-dl__item" href="assets/ebook/the-home-method.pdf" download="Benjamin-Toh-The-HOME-Method.pdf"><img src="assets/ebook/the-home-method-thumb.jpg" alt="" width="331" height="468"><span><b>The HOME Method</b><small>PDF · 14 pages</small></span><i>Download</i></a>
+        <a class="ebook-dl__item" href="assets/ebook/before-you-buy.pdf" download="Benjamin-Toh-Before-You-Buy.pdf"><img src="assets/ebook/before-you-buy-thumb.jpg" alt="" width="331" height="468"><span><b>Before You Buy</b><small>PDF · 18 pages</small></span><i>Download</i></a>
+      </div>
   </dialog>
 
 <!-- ============ WORKS: giant word, photos drift past it ============ -->
