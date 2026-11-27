@@ -1064,3 +1064,8 @@ a.b--black,button.b--black,.b--black{background:var(--m2d);border-color:var(--m2
   .vc--book .vc__book{--pw:100px;right:calc(16px + var(--pw) * .82);top:16px}
   .vc--book .vc__book--2{right:16px;top:26px}
 }
+
+/* preloader selection boxes a bit grey (2026-11-28, user): lines, corner handles and size tags; section heading boxes unchanged */
+.sel:not(.sel--in){border-color:rgba(10,10,10,.28)}
+.sel:not(.sel--in) i{border-color:#a3a3a3}
+.sel:not(.sel--in) b{background:#7a7a7a}

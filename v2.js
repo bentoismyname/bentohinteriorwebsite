@@ -344,14 +344,24 @@
       if(Math.abs(target-b.cur)<0.0005){ if(b.cur!==target){ b.cur=target; paint(); } return; }
       b.cur+=(target-b.cur)*(reduce?1:0.075); paint();
     }
-    b.next=()=>{
+    /* 2026-11-27: turn like a real book. Right page = next, left page = back. The last page stays open
+       (no jump back to the cover); going back past the first spread closes the book. */
+    b.go=d=>{
       if(k && pair && !pair.classList.contains('is-out')) return;           // still tucked behind the first book
-      const s=(b.state+1)%(n+1);
+      const s=Math.max(0,Math.min(n,b.state+d));
+      if(s===b.state) return;
       if(s>0) books.forEach(o=>{ if(o!==b&&o.state) o.set(0); });            // close the other book
       b.set(s);
     };
-    book.addEventListener('click',b.next);
-    book.tabIndex=0; book.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); b.next(); } });
+    book.addEventListener('click',e=>{
+      if(b.state===0) return b.go(1);                                        // closed: any tap opens it
+      const r=book.getBoundingClientRect();
+      b.go(e.clientX < r.left+r.width/2 ? -1 : 1);
+    });
+    book.tabIndex=0; book.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){ e.preventDefault(); b.go(1); }
+      else if(e.key==='ArrowLeft'||e.key==='Escape'){ e.preventDefault(); b.go(e.key==='Escape'?-n:-1); }
+    });
     paint(); requestAnimationFrame(tick);
     return b;
   });
