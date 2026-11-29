@@ -797,12 +797,14 @@ html.shut-in .shut i{transform:scaleY(1.03)}
 .b{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
 
 /* WhatsApp button: fixed at the bottom right of every page, in WhatsApp's own green (user, 2026-11-19) */
-.wa{position:fixed;right:clamp(14px,2vw,26px);bottom:clamp(14px,2vw,26px);z-index:55;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;
-  background:#25d366;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .35s var(--ease),box-shadow .35s var(--ease),opacity .4s ease}
-.wa svg{display:block;width:31px;height:31px}
-.wa:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 12px 28px rgba(0,0,0,.34)}
-.building .wa,.hd.open ~ .wa{opacity:0;pointer-events:none}
-@media (max-width:900px){.wa{width:52px;height:52px}.wa svg{width:28px;height:28px}}
+.wa{position:fixed;right:clamp(14px,2vw,26px);bottom:max(14px,2vw,env(safe-area-inset-bottom));z-index:55;
+  display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 14px;border-radius:999px;
+  background:#25d366;color:#0a0a0a;font-size:13px;font-weight:700;
+  box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.wa svg{display:block;flex:none;width:22px;height:22px}
+.wa:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.34)}
+.wa:focus-visible{outline:2px solid var(--bk);outline-offset:3px}
+.building .wa,.hd.open ~ .wa{visibility:hidden}
 
 /* footer, professional layout (user, 2026-11-19): logo, line and contact icons on the left; Pages and Ventures pushed to the right */
 .ft__cols--2{grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(28px,4vw,70px) clamp(48px,7vw,120px)}
@@ -1080,3 +1082,8 @@ a.b--black,button.b--black,.b--black{background:var(--m2d);border-color:var(--m2
 @media (max-width: 760px) {
   .home-videos__grid { grid-template-columns: 1fr; gap: 32px; }
 }
+
+.home-enquiry { padding-block: clamp(40px, 6vw, 88px); background: var(--g1); }
+.home-enquiry h2 { margin: 0; font-size: clamp(28px, 4vw, 52px); line-height: 1.1; }
+.home-enquiry p { margin: 12px 0 24px; }
+.home-enquiry__actions { display: flex; flex-wrap: wrap; gap: 12px; }
