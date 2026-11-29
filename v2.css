@@ -1069,3 +1069,14 @@ a.b--black,button.b--black,.b--black{background:var(--m2d);border-color:var(--m2
 .sel:not(.sel--in){border-color:rgba(10,10,10,.28)}
 .sel:not(.sel--in) i{border-color:#a3a3a3}
 .sel:not(.sel--in) b{background:#7a7a7a}
+
+/* Home page video features */
+.home-videos { padding-block: clamp(56px, 8vw, 120px); background: var(--wh); color: var(--bk); }
+.home-videos__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); list-style: none; padding: 0; margin: 32px 0 0; }
+.home-videos__grid iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--bk); }
+.home-videos__grid .lab { margin: 16px 0 6px; }
+.home-videos__grid h3 { margin: 0; font-size: clamp(18px, 2vw, 26px); }
+.home-videos__grid a:hover, .home-videos__grid a:focus-visible { text-decoration: underline; }
+@media (max-width: 760px) {
+  .home-videos__grid { grid-template-columns: 1fr; gap: 32px; }
+}
