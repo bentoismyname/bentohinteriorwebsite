@@ -2,6 +2,19 @@
   "note": "All media features, newest first. Add a new object at the top to publish it; year filters and counts update automatically. url is optional; cta is the link text (Listen / Read / Watch). img (optional) is a photo shown on hover; ar and w set its shape and width.",
   "features": [
     {
+      "date": "2026-12-01",
+      "label": "DEC 2026",
+      "year": 2026,
+      "outlet": "SquareRooms Plus",
+      "title": "Designed by Humans: M2D, built from good sense (Annual 2027 cover)",
+      "role": "Cover and 8-page feature",
+      "url": "",
+      "cta": "Read",
+      "img": "assets/press-moments/squarerooms-plus-2027.jpg",
+      "ar": "646/870",
+      "w": 340
+    },
+    {
       "date": "2026-07-26",
       "label": "26 JUL 2026",
       "year": 2026,
