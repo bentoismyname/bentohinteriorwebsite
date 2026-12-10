@@ -441,3 +441,32 @@ section.sp-sec--bk:has(.sp-quote) > .pad{width:100%}
 .sp-tiles i img{position:absolute;left:var(--x);top:var(--y);width:400%;height:500%;max-width:none;aspect-ratio:auto;object-fit:cover;object-position:50% 38%}
 .tiles-go .sp-tiles i{transform:none;opacity:1}
 .tiles-done .sp-tiles{display:none}
+
+/* Books */
+.books__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(16px, 3vw, 36px);
+  list-style: none;
+  padding: 0;
+  margin-top: 24px;
+}
+.books__item {
+  display: grid;
+  grid-template-columns: minmax(78px, 30%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(14px, 3vw, 36px);
+  padding: clamp(14px, 2vw, 28px);
+  background: var(--g1);
+}
+.books__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.books__item h3 { font-size: clamp(19px, 2.1vw, 30px); }
+.books__item p {
+  margin-top: 8px;
+  color: var(--g7);
+}
+.books__action { margin-top: 24px; }
