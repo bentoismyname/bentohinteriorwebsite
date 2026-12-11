@@ -199,7 +199,7 @@ ul{list-style:none}
 .wk__item--c{left:27%;top:41%;width:36vw;z-index:3}
 .wk__item--d{left:5%;top:66%;width:22vw;z-index:1}
 .wk__item--e{right:6%;top:74%;width:29vw;z-index:3}
-.wk__more{text-align:center;margin-top:clamp(40px,7vh,80px)}
+.wk__more{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(40px,7vh,80px)}
 
 /* ---------- recognition ---------- */
 .rec{position:relative;background:var(--bk);color:var(--wh);padding:clamp(80px,13vh,160px) 0}
