@@ -66,12 +66,24 @@
   </div>
 </section>
 
+<section class="sp-sec sp-sec--top0" aria-labelledby="founderStoryTitle">
+  <div class="pad bl-grid bl-grid--index" data-max="1">
+    <a class="bl-card is-feat" href="blog/why-i-founded-m2d-interior-design" data-pub="2026-12-11" data-rv>
+      <span class="bl-card__img"><img src="assets/ebook/workshop.jpg" alt="A carpenter working at a bench in the workshop" width="900" height="650"></span>
+      <span class="bl-card__meta"><span>Founder story</span><time datetime="2026-12-11">11 Dec 2026</time></span>
+      <h2 class="bl-card__title" id="founderStoryTitle">Why I founded M2D Interior Design</h2>
+      <span class="bl-card__text">What I learned in my dad’s carpentry workshop and why I wanted the people designing a home to work with the people building it.</span>
+      <span class="bl-card__go">Read the founder story <i aria-hidden="true">→</i></span>
+    </a>
+  </div>
+</section>
+
 <section class="sp-sec sp-sec--top0" aria-labelledby="guidesTitle">
   <div class="pad">
     <header class="sp-head">
       <h2 class="sp-h2 sp-h2--first dsp" id="guidesTitle" data-rv>Renovation guides</h2>
     </header>
-    <div class="bl-grid bl-grid--index">
+    <div class="bl-grid bl-grid--index" id="guideCards">
       <a class="bl-card" href="blog/why-your-home-does-not-look-like-the-3d-render" data-pub="2026-11-19" data-rv>
         <span class="bl-card__img"><img src="assets/projects/curved-minimalist-bto.jpg" alt="Curved minimalist BTO flat designed by Benjamin Toh" loading="lazy" style="object-position:50% 55%"></span>
         <span class="bl-card__meta"><span>Design process</span><time datetime="2026-11-19">19 Nov 2026</time></span>
@@ -182,7 +194,7 @@
 var n=new Date(),t=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);
 [].forEach.call(document.querySelectorAll('[data-pub]'),function(el){if(!p&&el.getAttribute('data-pub')>t)el.hidden=true});
 [].forEach.call(document.querySelectorAll('[data-max]'),function(g){var c=0,m=+g.getAttribute('data-max');[].forEach.call(g.children,function(k){if(k.hidden)return;if(++c>m)k.hidden=true});if(!c){var s=g.closest('section');if(s)s.hidden=true}});
-var g=document.querySelector('.bl-grid--index');if(g){var f=[].filter.call(g.children,function(k){return !k.hidden})[0];if(f)f.classList.add('is-feat')}
+var g=document.getElementById('guideCards');if(g){var f=[].filter.call(g.children,function(k){return !k.hidden})[0];if(f)f.classList.add('is-feat')}
 })();
 </script>
 <script src="sub.js"></script>
