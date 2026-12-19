@@ -54,7 +54,7 @@
 .sp-row__l:hover{text-decoration:underline}
 .sp-more{margin-top:36px}
 .sp-count{margin-top:18px;font-size:13px;color:var(--g5)}
-.sp-filter{display:flex;flex-wrap:wrap;gap:8px}
+.sp-filter:not([hidden]){display:flex;flex-wrap:wrap;gap:8px}
 .sp-filter button{border:1px solid var(--bk);background:var(--wh);color:var(--bk);padding:11px 15px;font:700 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .sp-filter button[aria-pressed="true"]{background:var(--bk);color:var(--wh)}
 
@@ -473,3 +473,10 @@ section.sp-sec--bk:has(.sp-quote) > .pad{width:100%}
   color: var(--g7);
 }
 .books__action { margin-top: 24px; }
+#free-ebooks { scroll-margin-top: 96px; }
+@media (max-width: 380px) {
+  .books__action, .bp-cta .b { padding-inline: 12px; font-size: 11px; letter-spacing: .06em; }
+}
+@media (max-width: 900px) {
+  .sp-hero--full .sp-hero__over { padding-bottom: max(76px, env(safe-area-inset-bottom) + 60px); }
+}

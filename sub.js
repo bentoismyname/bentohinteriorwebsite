@@ -187,9 +187,13 @@
       count.textContent='Showing '+rows.length+' of '+items.length+'.';
       btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.year===year)));
     };
-    btns.forEach(b=>b.addEventListener('click',()=>render(b.dataset.year)));
-    fetch('data/features.json').then(r=>r.json()).then(d=>{ items=d.features; render('all'); list.hidden=false; })
-      .catch(()=>{ count.textContent='The feature list could not be loaded.'; });
+    fetch('data/features.json').then(r=>r.json()).then(d=>{
+      if(!Array.isArray(d.features)||!d.features.length) return;
+      items=d.features;
+      render('all');
+      btns.forEach(b=>b.addEventListener('click',()=>render(b.dataset.year)));
+      document.querySelector('.sp-filter').hidden=false;
+    }).catch(()=>{ count.textContent='Showing selected features. The full archive could not be loaded.'; });
   }
 
   /* featured-in grid: 8 cells, 10 outlets. Every couple of seconds one random cell rolls to an outlet

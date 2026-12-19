@@ -805,6 +805,11 @@ html.shut-in .shut i{transform:scaleY(1.03)}
 .wa:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.34)}
 .wa:focus-visible{outline:2px solid var(--bk);outline-offset:3px}
 .building .wa,.hd.open ~ .wa{visibility:hidden}
+@media (max-width:900px){
+  .wa{width:48px;padding:0;justify-content:center}
+  .wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .hero2__right{padding-right:60px}
+}
 
 /* footer, professional layout (user, 2026-11-19): logo, line and contact icons on the left; Pages and Ventures pushed to the right */
 .ft__cols--2{grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(28px,4vw,70px) clamp(48px,7vw,120px)}
@@ -1083,7 +1088,60 @@ a.b--black,button.b--black,.b--black{background:var(--m2d);border-color:var(--m2
   .home-videos__grid { grid-template-columns: 1fr; gap: 32px; }
 }
 
-.home-enquiry { padding-block: clamp(40px, 6vw, 88px); background: var(--g1); }
+.home-enquiry {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 100px);
+  padding-block: clamp(40px, 6vw, 88px);
+  background: var(--g1);
+}
 .home-enquiry h2 { margin: 0; font-size: clamp(28px, 4vw, 52px); line-height: 1.1; }
-.home-enquiry p { margin: 12px 0 24px; }
+.home-enquiry p { margin: 12px 0 24px; max-width: 54ch; }
 .home-enquiry__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.home-guides .lab { margin-bottom: 12px; color: var(--g7); }
+.home-guides a {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--g2);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.home-guides a:last-child { border-bottom: 1px solid var(--g2); }
+.home-guides a span { color: var(--m2d); }
+.home-guides a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) {
+  .home-enquiry { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Keep content readable when the entrance animations cannot run. */
+@media (scripting: none) {
+  [data-rv], .hero2__ben, .hero2__left, .hero2__lead, .hero2__btns {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+  [data-rv], .hero2__left, .hero2__lead, .hero2__btns { transform: none; }
+  .abt__pic[data-rv] .abt__photo { clip-path: none; }
+  .hero2__canvas, .hero2__right, .hd__menu, #ebookOpen, #contactForm { display: none; }
+  .hero2__left { bottom: 12%; }
+  .hero2__word, .ft__name, .sp-hero__word { font-size: 16vw; }
+  @media (max-width: 900px) {
+    .hd { flex-wrap: wrap; }
+    .hd__nav {
+      position: static;
+      z-index: auto;
+      height: auto;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 0;
+      font-size: 14px;
+      transform: none;
+    }
+    .hd__navcta { margin: 0; padding: 6px; }
+  }
+}
