@@ -7,21 +7,60 @@
   const preferenceKey = 'bt.analytics.v1';
   const disableFlag = 'ga-disable-' + measurementId;
   const settings = document.querySelector('.ft__cookies');
+  const page = new URL(document.querySelector('link[rel="canonical"]').href);
+  const sourceKey = 'bt.formSource.v1';
+  const sourceLifetime = 30 * 60 * 1000;
+  let formSource;
   let started = false;
 
   function gtag() { window.dataLayer.push(arguments); }
 
-  function record(name) {
+  // Carry just the canonical path across one same-tab trip to a form. Capture
+  // before the site's shutter transition intercepts internal navigation.
+  document.addEventListener('click', event => {
+    if (!started || window[disableFlag] || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link || link.origin !== page.origin || link.target === '_blank' || link.hasAttribute('download')) return;
+    const contact = link.pathname === '/contact';
+    const ebook = link.pathname === '/' &&
+      (link.hash === '#ebook' || new URL(link.href).searchParams.get('ebooks') === 'signup');
+    if ((!contact && !ebook) || link.pathname === page.pathname) return;
+    try {
+      sessionStorage.setItem(sourceKey, JSON.stringify({
+        path: page.pathname, destination: link.pathname, time: Date.now()
+      }));
+    } catch { /* The form page still gets credit if storage is unavailable. */ }
+  }, true);
+
+  function takeSource() {
+    try {
+      const raw = sessionStorage.getItem(sourceKey);
+      sessionStorage.removeItem(sourceKey);
+      if (!raw || !document.referrer) return;
+      const source = JSON.parse(raw);
+      const previous = new URL(document.referrer);
+      if (source.destination === page.pathname && previous.origin === page.origin &&
+          previous.pathname === source.path) return source;
+    } catch { /* Ignore blocked storage or invalid navigation data. */ }
+  }
+
+  function record(name, source) {
     if (!started || window[disableFlag]) return;
-    // Only fixed event names go to GA4. Never pass form values or WhatsApp URLs.
-    try { gtag('event', name, {send_to: measurementId}); }
-    catch { /* Tracking must never interfere with enquiries or downloads. */ }
+    const age = source ? Date.now() - source.time : Infinity;
+    // Preserve GA4's true page location and landing page. Never send form values or link URLs.
+    try {
+      gtag('event', name, {
+        send_to: measurementId,
+        conversion_source_page: age >= 0 && age < sourceLifetime ? source.path : page.pathname
+      });
+    } catch { /* Tracking must never interfere with enquiries or downloads. */ }
   }
 
   // Forms capture the callback at submission. Check consent again when it succeeds.
   const conversions = Object.freeze({
-    contactSubmitted: () => record('contact_form_submit'),
-    ebookSignup: () => record('ebook_signup')
+    contactSubmitted: () => record('contact_form_submit', formSource),
+    ebookSignup: () => record('ebook_signup', formSource)
   });
 
   function trackWhatsApp(event) {
@@ -42,6 +81,7 @@
     window.btConversions = conversions;
     if (started) return;
     started = true;
+    formSource = takeSource();
     window.dataLayer = window.dataLayer || [];
 
     // Only load the Google tag after opt-in. No advertising permissions.
@@ -57,7 +97,7 @@
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       // Exclude query strings, fragments and referring paths from page data.
-      page_location: document.querySelector('link[rel="canonical"]').href,
+      page_location: page.href,
       page_referrer: document.referrer ? new URL(document.referrer).origin + '/' : ''
     });
     gtag('js', new Date());
@@ -71,6 +111,8 @@
   function stopAnalytics() {
     window[disableFlag] = true;
     window.btConversions = null;
+    formSource = undefined;
+    try { sessionStorage.removeItem(sourceKey); } catch { /* Storage is optional. */ }
     for (const name of ['_ga', '_ga_' + measurementId.slice(2)]) {
       document.cookie = name + '=; Max-Age=0; Path=/; Secure; SameSite=Lax';
     }
