@@ -200,6 +200,7 @@
 .book--mag{--pw:min(17vw,260px,calc(52svh / 1.32));margin:6px auto 14px}
 .bk-cover{display:block;padding:0;overflow:hidden;background:#d9cfc0 !important}
 .bk-cover::after{display:none}
+.bk-cover__art{display:block;width:100%;height:100%;object-fit:contain;background:#f2efe8}
 .bk-cover__ph{position:absolute;inset:0;background:url(assets/ebook/cover.jpg) center/cover}
 .bk-cover__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,241,234,.55) 0%,rgba(245,241,234,0) 34%,rgba(20,18,16,0) 60%,rgba(20,18,16,.72) 100%)}
 .bk-cover__top{position:absolute;top:5.5%;left:0;right:0;text-align:center;margin:0;font-weight:600;letter-spacing:.3em;text-transform:uppercase;font-size:calc(var(--pw) * .024);color:var(--bronze-deep)}
