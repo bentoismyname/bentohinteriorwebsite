@@ -500,6 +500,40 @@ section.sp-sec--bk:has(.sp-quote) > .pad{width:100%}
   color: var(--g7);
 }
 .books__action { margin-top: 24px; }
+.books__notify {
+  margin-top: 14px;
+  min-height: 44px;
+  padding-inline: 14px;
+}
+.books__dialog {
+  position: fixed;
+  inset: 0;
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 28px;
+  border: 0;
+  background: var(--wh);
+  color: var(--bk);
+}
+.books__dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.books__dialog h2 { padding-right: 38px; }
+.books__dialog form { margin-top: 20px; gap: 14px; }
+.books__dialog p { margin-top: 10px; }
+.books__dialog .sp-form__note { min-width: 0; }
+.books__dialog .sp-form__note:empty { margin: 0; }
+.books__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 28px;
+  cursor: pointer;
+}
 #free-ebooks { scroll-margin-top: 96px; }
 @media (max-width: 380px) {
   .books__action, .bp-cta .b { padding-inline: 12px; font-size: 11px; letter-spacing: .06em; }
