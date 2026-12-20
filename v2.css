@@ -827,6 +827,23 @@ html.shut-in .shut i{transform:scaleY(1.03)}
 
 /* footer base: no disclosure line, just the copyright flush left (user, 2026-11-19) */
 .ft__base{justify-content:flex-start}
+.ft__cookies{background:none;border:0;padding:0;color:#ccc;cursor:pointer;
+  font:600 12px/1.5 var(--body);text-decoration:underline;text-underline-offset:4px}
+.ft__cookies:hover,.ft__cookies:focus-visible{color:var(--wh)}
+/* Keep fixed controls in the mobile viewport while the homepage artwork extends offscreen. */
+html:has(#analytics-choice){overflow-x:clip}
+@media print{#analytics-choice,.ft__cookies{display:none}}
+#analytics-choice{position:fixed;z-index:56;left:clamp(12px,2vw,26px);bottom:max(14px,2vw,env(safe-area-inset-bottom));
+  width:min(376px,calc(100vw - 92px));max-height:70vh;overflow:auto;padding:clamp(14px,2vw,20px);
+  background:var(--wh);color:var(--bk);border:1px solid #d4d4d4;box-shadow:0 6px 28px #0002;
+  text-align:left;font:400 14px/1.45 var(--body)}
+#analytics-choice h2{font:700 16px/1.2 var(--body);letter-spacing:0;margin:0 0 6px;text-transform:none}
+#analytics-choice a{text-decoration:underline;text-underline-offset:2px}
+#analytics-choice div{display:flex;gap:10px;margin-top:14px}
+#analytics-choice button{flex:1;cursor:pointer;min-height:44px;border:1px solid var(--bk);padding:8px 4px;
+  background:var(--wh);color:var(--bk);font:700 12px/1.25 var(--body);text-transform:uppercase;letter-spacing:.07em}
+#analytics-choice button:hover,#analytics-choice button:focus-visible{background:var(--bk);color:var(--wh)}
+.building #analytics-choice,.hd.open ~ #analytics-choice{visibility:hidden}
 
 /* home CTA, reworked (user, 2026-11-19): "Connect with Ben", tall so the site photo shows Ben at work, words and button centred */
 .ft__cta{display:flex;align-items:center;justify-content:center;min-height:clamp(520px,86vh,860px);padding:clamp(70px,12vh,140px) 0}
