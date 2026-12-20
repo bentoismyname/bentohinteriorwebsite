@@ -9,6 +9,29 @@
   const settings = document.querySelector('.ft__cookies');
   let started = false;
 
+  function gtag() { window.dataLayer.push(arguments); }
+
+  function record(name) {
+    if (!started || window[disableFlag]) return;
+    // Only fixed event names go to GA4. Never pass form values or WhatsApp URLs.
+    try { gtag('event', name, {send_to: measurementId}); }
+    catch { /* Tracking must never interfere with enquiries or downloads. */ }
+  }
+
+  // Forms capture the callback at submission. Check consent again when it succeeds.
+  const conversions = Object.freeze({
+    contactSubmitted: () => record('contact_form_submit'),
+    ebookSignup: () => record('ebook_signup')
+  });
+
+  function trackWhatsApp(event) {
+    if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
+    const link = event.target.closest('a[href]');
+    if (link && link.hostname === 'wa.me') record('whatsapp_click');
+  }
+  document.addEventListener('click', trackWhatsApp);
+  document.addEventListener('auxclick', trackWhatsApp);
+
   function readChoice() {
     try { return localStorage.getItem(preferenceKey); }
     catch { return null; }
@@ -16,10 +39,10 @@
 
   function startAnalytics() {
     window[disableFlag] = false;
+    window.btConversions = conversions;
     if (started) return;
     started = true;
     window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
 
     // Only load the Google tag after opt-in. No advertising permissions.
     gtag('consent', 'default', {
@@ -47,6 +70,7 @@
 
   function stopAnalytics() {
     window[disableFlag] = true;
+    window.btConversions = null;
     for (const name of ['_ga', '_ga_' + measurementId.slice(2)]) {
       document.cookie = name + '=; Max-Age=0; Path=/; Secure; SameSite=Lax';
     }
@@ -57,8 +81,8 @@
   notice.setAttribute('aria-labelledby', 'analytics-heading');
   notice.innerHTML = `
     <h2 id="analytics-heading">Analytics cookies</h2>
-    <p>May we use Google Analytics to see how visitors find this site and which pages they use?
-    You can change your choice in the footer. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></p>
+    <p>May we use Google Analytics to measure visits, WhatsApp clicks, enquiries and ebook signups?
+    Change your choice in the footer. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></p>
     <div><button type="button" value="no">Decline</button><button type="button" value="yes">Allow</button></div>`;
   notice.hidden = true;
   document.body.append(notice);

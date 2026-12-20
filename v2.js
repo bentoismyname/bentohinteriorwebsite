@@ -275,6 +275,7 @@
   try{ const v=localStorage.getItem(KEY); if(v) unlock(''); }catch(_){}
   form.addEventListener('submit',e=>{
     e.preventDefault();
+    if(form.hidden) return;
     const f=form.elements, bad=[];
     const mark=(el,ok)=>{el.closest('.field').classList.toggle('is-bad',!ok); if(!ok) bad.push(el);};
     const phone=f.phone.value.trim(), digits=phone.replace(/\D/g,'');
@@ -283,16 +284,26 @@
     if(bad.length){ msg.className='ebook__msg is-bad'; msg.textContent='Please fill in your name and a phone number.'; bad[0].focus(); return; }
     if(f.company.value) return;                               // honeypot: bots fill hidden fields
     const data={name:f.name.value.trim(),phone};
+    // Count the first confirmed delivery only. Both requests stay independent of the PDFs.
+    let onAccepted=window.btConversions?.ebookSignup;
+    function accepted(){
+      onAccepted?.();
+      onAccepted=null;
+    }
     const endpoint=form.dataset.endpoint;
     if(endpoint){
       try{ fetch(endpoint,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({...data,_subject:'Ebook download: '+data.name,_template:'table'})}).catch(()=>{}); }catch(_){}
+        body:JSON.stringify({...data,_subject:'Ebook download: '+data.name,_template:'table'})})
+        .then(async response=>{
+          if(response.ok && String((await response.json()).success)==='true') accepted();
+        }).catch(()=>{}); }catch(_){}
     }
     const sb=window.SB_CONFIG;                                // Supabase: one row per download, read on /admin (sb-config.js)
     if(sb&&sb.url&&sb.key){
       try{ fetch(sb.url.replace(/\/$/,'')+'/rest/v1/ebook_downloads',{method:'POST',keepalive:true,
         headers:{'apikey':sb.key,'Authorization':'Bearer '+sb.key,'Content-Type':'application/json','Prefer':'return=minimal'},
-        body:JSON.stringify({name:data.name,phone:data.phone,source:'Home page'})}).catch(()=>{}); }catch(_){}
+        body:JSON.stringify({name:data.name,phone:data.phone,source:'Home page'})})
+        .then(response=>{ if(response.ok) accepted(); }).catch(()=>{}); }catch(_){}
     }
     try{ localStorage.setItem(KEY,'1'); }catch(_){}
     msg.textContent=''; msg.className='ebook__msg';
