@@ -64,11 +64,22 @@
     requestAnimationFrame(follow);
   }
 
-  /* contact form: sent through FormSubmit (formsubmit.co), which emails it to Benjamin at bentohint@gmail.com.
+  /* Website forms use FormSubmit to email Benjamin at bentohint@gmail.com.
      The very first message makes FormSubmit email Benjamin an "Activate" link; after he clicks it, every message arrives. */
+  const TO='bentohint@gmail.com';
+  async function sendWebsiteForm(data){
+    const response=await fetch('https://formsubmit.co/ajax/'+TO,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({...data,_template:'table'})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||String(result.success)!=='true') throw new Error(result.message||response.status);
+  }
+
   const cf=$('contactForm');
   if(cf){
-    const note=$('contactNote'), TO='bentohint@gmail.com', POST='https://formsubmit.co/ajax/'+TO;
+    const note=$('contactNote');
     cf.addEventListener('submit',async e=>{
       e.preventDefault();
       const f=n=>(cf.elements[n].value||'').trim();
@@ -82,11 +93,8 @@
       const btn=cf.querySelector('button[type=submit]');
       btn.disabled=true; note.className='sp-form__note'; note.textContent='Sending...';
       try{
-        const r=await fetch(POST,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-          body:JSON.stringify({name:f('name'),email:f('email'),phone:f('phone')||'-',about:f('topic'),message:f('message'),
-            _subject:'Website enquiry: '+f('topic')+' ('+f('name')+')',_template:'table'})});
-        const j=await r.json().catch(()=>({}));
-        if(!r.ok||String(j.success)!=='true') throw new Error(j.message||r.status);
+        await sendWebsiteForm({name:f('name'),email:f('email'),phone:f('phone')||'-',about:f('topic'),message:f('message'),
+          _subject:'Website enquiry: '+f('topic')+' ('+f('name')+')'});
         note.className='sp-form__note ok';
         note.textContent='Thank you, '+f('name').split(' ')[0]+'. Your message has been sent. Benjamin will reply to '+f('email')+'.';
         cf.reset();
@@ -94,6 +102,45 @@
         note.className='sp-form__note err';
         note.textContent='Sorry, that did not go through. Please try again, or email '+TO+'.';
       }finally{ btn.disabled=false; }
+    });
+  }
+
+  const bookNotify=$('bookNotify');
+  if(bookNotify){
+    const form=$('bookNotifyForm'), title=$('bookNotifyTitle'), note=$('bookNotifyStatus');
+    const close=$('bookNotifyClose'), submit=form.querySelector('button[type=submit]');
+    const {book,email,_honey}=form.elements;
+
+    $$('[data-notify-book]').forEach(button=>button.addEventListener('click',()=>{
+      form.reset();
+      book.value=button.dataset.notifyBook;
+      title.textContent=book.value;
+      note.className='sp-form__note';
+      note.textContent='';
+      bookNotify.showModal();
+      email.focus();
+    }));
+    close.addEventListener('click',()=>bookNotify.close());
+    bookNotify.addEventListener('cancel',event=>{
+      if(close.disabled) event.preventDefault();
+    });
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      if(submit.disabled||_honey.value) return;
+      submit.disabled=close.disabled=true;
+      note.className='sp-form__note';
+      note.textContent='Signing you up…';
+      try{
+        await sendWebsiteForm({email:email.value.trim(),book:book.value,_subject:'Book updates signup: '+book.value});
+        email.value='';
+        note.className='sp-form__note ok';
+        note.textContent='You’re signed up for publication updates.';
+      }catch{
+        note.className='sp-form__note err';
+        note.textContent='Your signup could not be sent. Please try again.';
+      }finally{
+        submit.disabled=close.disabled=false;
+      }
     });
   }
 
