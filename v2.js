@@ -376,6 +376,7 @@
   document.getElementById('ebookClose').addEventListener('click',hide);
   dlg.addEventListener('click',e=>{ const r=dlg.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) hide(); });   // click outside closes
   document.querySelectorAll('a[href="#ebook"]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); show(); }));   // "Get the free ebook" links open it too
+  if(new URLSearchParams(location.search).get('ebooks')==='signup') show();
 })();
 
 /* ---------- hero: three "as featured in" logos; one slot at a time rolls up to another outlet, picked at random ---------- */
