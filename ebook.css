@@ -201,17 +201,6 @@
 .bk-cover{display:block;padding:0;overflow:hidden;background:#d9cfc0 !important}
 .bk-cover::after{display:none}
 .bk-cover__art{display:block;width:100%;height:100%;object-fit:contain;background:#f2efe8}
-.bk-cover__ph{position:absolute;inset:0;background:url(assets/ebook/cover.jpg) center/cover}
-.bk-cover__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,241,234,.55) 0%,rgba(245,241,234,0) 34%,rgba(20,18,16,0) 60%,rgba(20,18,16,.72) 100%)}
-.bk-cover__top{position:absolute;top:5.5%;left:0;right:0;text-align:center;margin:0;font-weight:600;letter-spacing:.3em;text-transform:uppercase;font-size:calc(var(--pw) * .024);color:var(--bronze-deep)}
-.bk-cover__mast{position:absolute;top:8.5%;left:0;right:0;text-align:center;margin:0;font-weight:200;letter-spacing:.06em;line-height:1;font-size:calc(var(--pw) * .27);color:var(--charcoal)}
-.bk-cover__lines{position:absolute;left:7%;top:36%;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(var(--pw) * .028);max-width:44%}
-.bk-cover__lines li{font-size:calc(var(--pw) * .032);line-height:1.3;color:var(--charcoal);font-weight:500;text-shadow:0 1px 8px rgba(245,241,234,.7)}
-.bk-cover__lines b{display:block;font-weight:200;font-size:calc(var(--pw) * .08);line-height:1;color:var(--bronze-deep)}
-.bk-cover__sticker{position:absolute;right:7%;top:42%;width:calc(var(--pw) * .2);aspect-ratio:1;border-radius:50%;background:#E37F32;color:#fff;display:grid;place-items:center;text-align:center;
-  font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:calc(var(--pw) * .028);line-height:1.15;transform:rotate(10deg);box-shadow:0 8px 18px rgba(0,0,0,.25)}
-.bk-cover__by{position:absolute;left:7%;bottom:6%;margin:0;color:var(--cream);font-weight:300;text-transform:uppercase;letter-spacing:.04em;font-size:calc(var(--pw) * .05);line-height:1.1}
-.bk-cover__by small{display:block;margin-top:.5em;font-weight:600;letter-spacing:.2em;font-size:.42em;color:var(--bronze-light)}
 .bk-vid{background:#1b1a17}
 .bk-vid__v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bk-vid__badge{position:absolute;left:7%;top:6%;display:flex;align-items:center;gap:.7em;padding:.7em 1em;background:rgba(20,18,16,.6);color:var(--cream);
@@ -266,8 +255,6 @@
 .ebook__turn:hover{background:rgba(245,241,234,.08)}
 .ebook .ebook__open{background:var(--cream);color:var(--charcoal)}
 .ebook .ebook__open:hover{background:var(--bronze-light)}
-.bk-cover__lines{padding:calc(var(--pw) * .035);background:rgba(245,241,234,.82)}
-.bk-cover__lines li{text-shadow:none}
 @media (prefers-reduced-motion:reduce){
   .ebook--wait .book--mag{transform:none;opacity:1}
 }
