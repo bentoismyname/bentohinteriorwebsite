@@ -321,7 +321,9 @@ section.sp-sec--bk:has(.sp-quote) > .pad{width:100%}
 /* the newest published guide leads the journal */
 @media (min-width:901px){
   .bl-grid--index{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bl-grid--founder:has(> .bl-card:nth-child(3n+1):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bl-grid--founder{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .bl-grid--founder > .bl-card:not(.is-feat){grid-column:span 3}
+  .bl-grid--founder:has(> .bl-card:nth-child(even):last-child) > .bl-card:not(.is-feat):nth-last-child(-n+3){grid-column:span 2}
   .bl-grid--index .bl-card.is-feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);align-content:center;padding-bottom:clamp(34px,4vw,56px);border-bottom:1px solid rgba(10,10,10,.14)}
   .bl-card.is-feat .bl-card__img{grid-row:1/6}
   .bl-card.is-feat .bl-card__img img{aspect-ratio:16/10}
