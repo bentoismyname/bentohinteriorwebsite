@@ -380,6 +380,11 @@ section.sp-sec--bk:has(.sp-quote) > .pad{width:100%}
 .bp-table--cost thead th:first-child{width:36%}
 .bp-table--cost thead th{color:var(--g7);letter-spacing:.05em}
 .bp-table--cost tfoot{font-weight:700;color:var(--m2d-ink)}
+.bp-table--pair thead th:first-child{width:65%}
+.bp-table--pair tr > :last-child{text-align:right;padding-right:0}
+.bp-table--comparison thead th:first-child{width:29%}
+.bp-table--comparison tr > :last-child{padding-right:0}
+.bp-drawing{display:block;cursor:zoom-in}
 .bp-body h2[id],#second-opinion,#guidesTitle{scroll-margin-top:100px}
 .bp-checks{border-top:1px solid var(--bk)}
 .bp-checks label{display:flex;gap:14px;align-items:flex-start;cursor:pointer;padding:14px 0;border-bottom:1px solid var(--g2);line-height:1.45}
