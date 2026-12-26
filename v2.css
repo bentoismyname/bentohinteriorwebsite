@@ -1159,3 +1159,14 @@ a.b--black,button.b--black,.b--black{background:var(--m2d);border-color:var(--m2
     .hd__navcta { margin: 0; padding: 6px; }
   }
 }
+
+/* Fit the Consultations link on smaller phone screens. */
+@media (max-width:900px){
+  .hd__nav{
+    font-size:min(54px,14vw,8svh);overflow-y:auto;
+    justify-content:safe center;
+  }
+  @media (scripting:enabled){
+    .hd:not(.open) .hd__nav{visibility:hidden}
+  }
+}

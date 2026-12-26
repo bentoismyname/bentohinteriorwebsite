@@ -1,0 +1,226 @@
+/* Consultation page, layered on the shared header, display type and footer. */
+@font-face{
+  font-family:"Consultation fallback";
+  src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");
+  font-weight:800;size-adjust:66%;
+}
+:root{
+  --disp:"Archivo","Arial Narrow","Consultation fallback",Arial,sans-serif;
+  --cs-paper:#f6f5f1;
+  --cs-line:#cfcdc7;
+  --cs-quiet:#52514e;
+  --cs-gutter:clamp(24px,6.25vw,112px);
+  --cs-header:67px;
+}
+.cs{padding-top:var(--cs-header)}
+.cs-wrap{max-width:1680px;padding-inline:var(--cs-gutter);margin:auto}
+.cs :is(h1,h2) span,.cs-dialog h2 span{color:var(--m2d)}
+.cs :is(a,summary):focus-visible,.cs-dialog :focus-visible{
+  outline:3px solid #82400f;outline-offset:4px;
+}
+.cs-menu{scroll-margin-top:var(--cs-header)}
+.cs-service{scroll-margin-top:calc(var(--cs-header) + 12px)}
+.cs-arrow,.cs-close svg{
+  display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;
+}
+.cs .b,.cs-dialog .b,.cs-email{
+  padding:17px 22px;gap:18px;letter-spacing:.075em;
+}
+.cs-hero{
+  display:grid;grid-template-columns:53% 47%;background:var(--cs-paper);
+  min-height:clamp(550px,47vw,850px);
+}
+.cs-intro{
+  align-self:center;padding:clamp(52px,5.6vw,100px) 20px clamp(52px,5.6vw,100px) var(--cs-gutter);
+  margin-left:max(0px,50vw - 840px);
+}
+.cs-kicker{
+  display:flex;align-items:center;gap:13px;color:var(--bk);
+  font-size:clamp(10px,.81vw,13px);letter-spacing:.13em;
+}
+.cs-kicker::before{content:"";width:30px;height:2px;background:var(--m2d)}
+.cs-kicker span{padding-left:13px;border-left:1px solid #aaa8a3;line-height:1;color:var(--cs-quiet)}
+.cs-intro h1{
+  font-size:clamp(88px,11.65vw,196px);line-height:.84;letter-spacing:-.025em;
+  margin:.2em 0 .18em -.02em;
+}
+.cs-lead{
+  max-width:26em;font-size:clamp(18px,1.48vw,25px);
+  line-height:1.47;letter-spacing:-.017em;color:#33332f;text-wrap:pretty;
+}
+.cs-actions{display:flex;align-items:center;gap:clamp(18px,2.2vw,36px);flex-wrap:wrap;margin-top:clamp(26px,2.65vw,46px)}
+.cs-jump,.cs-enquire,.cs-email{
+  display:inline-flex;gap:11px;align-items:center;min-height:44px;
+  text-decoration:none;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.075em;
+}
+.cs-jump .cs-arrow,.cs-enquire .cs-arrow{transition:transform .28s var(--ease)}
+.cs-jump:hover .cs-arrow{transform:translateY(3px)}
+.cs-portrait{position:relative;overflow:hidden;background:#e8e6e0}
+.cs-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 51%}
+
+.cs-menu{padding-block:clamp(56px,6vw,100px) clamp(72px,8vw,134px)}
+.cs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.cs h2{font-size:clamp(52px,6.2vw,102px);letter-spacing:-.02em}
+.cs-head p,.cs-service p,.cs-faq details p,.cs-direct{
+  font-size:clamp(16px,1.18vw,20px);line-height:1.5;letter-spacing:-.01em;
+  color:var(--cs-quiet);text-wrap:pretty;
+}
+.cs-head p{max-width:24em;margin-bottom:3px}
+.cs-category{color:var(--bk);margin-top:clamp(36px,4vw,68px);padding-bottom:13px;border-bottom:1.5px solid}
+.cs-service{
+  display:grid;grid-template-columns:5% 1fr minmax(124px,14%) auto;
+  align-items:center;gap:2.6%;padding:clamp(24px,2.3vw,38px) 0;border-bottom:1px solid var(--cs-line);
+  position:relative;isolation:isolate;
+}
+.cs-service::before{
+  content:"";position:absolute;inset:0 -1.6%;z-index:-1;
+  background:var(--cs-paper);opacity:0;transition:opacity .2s;
+}
+.cs-icon{width:clamp(36px,3.2vw,53px);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.cs-service h3{font-size:clamp(24px,2.18vw,38px);line-height:1.12;letter-spacing:-.035em;font-weight:650}
+.cs-service p{margin-top:8px;max-width:39em}
+.cs-fee{font-size:clamp(18px,1.55vw,26px);letter-spacing:-.025em;font-weight:600;white-space:nowrap}
+.cs-enquire{justify-self:end}
+.cs-enquire::after{content:"";position:absolute;inset:0}
+.cs-enquire .cs-arrow{width:18px;height:18px}
+@media (hover:hover){
+  .cs-service:hover::before{opacity:1}
+  .cs-service:hover .cs-arrow{transform:translate(3px,-3px)}
+}
+
+.cs-info{background:var(--cs-paper);padding-block:clamp(60px,7vw,120px)}
+.cs-columns{display:grid;grid-template-columns:40% 1fr;gap:8%;align-items:start}
+.cs-onsite img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.cs-onsite figcaption{margin-top:14px;font-size:14px;font-weight:600}
+.cs-onsite span{color:var(--cs-quiet);font-weight:400;margin-left:8px}
+.cs-faq h2{font-size:clamp(46px,5.4vw,90px);margin-bottom:clamp(26px,3vw,48px)}
+.cs-faq details{border-top:1px solid var(--cs-line)}
+.cs-faq details:last-of-type{border-bottom:1px solid var(--cs-line)}
+.cs-faq summary{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;padding:21px 0;
+  list-style:none;font-size:clamp(18px,1.55vw,26px);font-weight:600;letter-spacing:-.025em;line-height:1.25;cursor:pointer;
+}
+.cs-faq summary::-webkit-details-marker{display:none}
+.cs-faq summary::after{content:"+";font-size:1.35em;font-weight:400;line-height:1}
+.cs-faq details[open] summary::after{content:"−"}
+.cs-faq details p{padding:0 4% 20px 0}
+.cs-faq details p+p{margin-top:-5px}
+.cs-faq .b{margin-top:34px}
+.cs-direct{margin-top:17px;font-size:15px}
+.cs-faq p a{color:var(--bk);text-underline-offset:3px}
+
+/* The request stays on the device until the visitor chooses a messaging app. */
+html:has(.cs-dialog[open]){overflow:hidden}
+.cs-dialog{
+  color:var(--bk);background:white;padding:0;margin:auto;width:min(530px,94vw);
+  max-height:94vh;max-height:94dvh;overscroll-behavior:contain;border:0;
+}
+.cs-dialog::backdrop{background:rgba(16,14,12,.58);backdrop-filter:blur(4px)}
+.cs-panel{padding:38px;position:relative}
+.cs-close{
+  position:absolute;right:13px;top:13px;padding:12px;border:0;
+  color:var(--bk);background:none;cursor:pointer;
+}
+.cs-close svg{width:20px;height:20px}
+.cs-close:hover{background:var(--cs-paper)}
+.cs-dialog h2{margin:20px 0 28px;font-size:clamp(36px,8.7vw,57px);letter-spacing:-.02em}
+.cs-dialog label{
+  display:flex;justify-content:space-between;gap:10px;align-items:baseline;
+  margin:21px 0 6px;font-size:15px;line-height:1.4;font-weight:600;
+}
+.cs-dialog label span{color:var(--cs-quiet);font-size:12px;font-weight:400}
+.cs-dialog :is(input,select,textarea){
+  display:block;width:100%;font:inherit;font-size:16px;line-height:1.35;
+  border:1px solid #a5a49d;color:var(--bk);background:white;padding:12px;border-radius:0;
+}
+.cs-dialog select{height:48px;cursor:pointer}
+.cs-dialog textarea{resize:vertical;min-height:74px}
+.cs-dialog ::placeholder{color:#6c6b66;opacity:1}
+#cs-estimate{font-weight:600;margin-top:7px;font-size:15px}
+#cs-instructions{font-size:15px;color:var(--cs-quiet);line-height:1.45;margin:22px 0 16px;text-wrap:pretty}
+.cs-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cs-options a{justify-content:center}
+.cs-email{background:white;border:1px solid var(--bk)}
+.cs-email:hover{background:var(--bk);color:white}
+
+@media(max-width:1060px){
+  .cs-hero{grid-template-columns:54% 46%}
+  .cs-lead{max-width:23em}
+  .cs-actions{gap:18px}
+  .cs .b,.cs-dialog .b,.cs-email{padding:16px;gap:12px}
+  .cs-head p{max-width:21em}
+  .cs-onsite span{display:block;margin:4px 0 0}
+}
+@media(max-width:900px){
+  :root{--cs-header:65px;--cs-gutter:4.5vw}
+  .cs-kicker{gap:9px;letter-spacing:.09em}
+  .cs-kicker::before{width:20px}
+  .cs-kicker span{padding-left:9px}
+  .cs-hero{min-height:490px}
+  .cs-intro{padding-right:14px}
+  .cs-actions{gap:14px}
+  .cs-actions :is(.b,.cs-jump){font-size:11px;gap:9px;letter-spacing:.05em}
+  .cs-columns{grid-template-columns:35% 1fr;gap:5%}
+  .cs-service{grid-template-columns:5% 1fr auto;gap:4px 4%}
+  .cs-service div{grid-row:1/3;grid-column:2}
+  .cs-icon{grid-row:1/3}
+  .cs-fee{justify-self:end;align-self:end}
+  .cs-enquire{align-self:start}
+}
+@media(max-width:760px){
+  :root{--cs-gutter:clamp(18px,5.5vw,32px)}
+  .cs-hero{grid-template-columns:1fr}
+  .cs-intro{padding:40px var(--cs-gutter) 38px}
+  .cs-intro h1{font-size:min(22vw,122px);margin:.27em 0 .22em -.02em}
+  .cs-lead{max-width:28em;font-size:clamp(17px,4.4vw,20px)}
+  .cs-portrait{aspect-ratio:1.22;max-height:480px}
+  .cs-portrait img{object-position:50% 41%}
+  .cs-actions{gap:clamp(14px,4vw,24px)}
+  .cs-head{display:block}
+  .cs-head p{margin-top:16px;max-width:28em}
+  .cs h2{font-size:clamp(42px,11.5vw,72px)}
+  .cs-service{grid-template-columns:32px 1fr auto;gap:12px 16px;padding:25px 0 14px}
+  .cs-icon{grid-row:1;align-self:start;width:32px}
+  .cs-service div{grid-row:1;grid-column:2/4}
+  .cs-service h3{margin-top:3px;font-size:23px}
+  .cs-fee{grid-column:2;justify-self:start;align-self:center}
+  .cs-columns{grid-template-columns:1fr;gap:44px}
+  .cs-onsite{order:2}
+  .cs-onsite img{aspect-ratio:1.35;object-position:50% 52%}
+  .cs-service p{font-size:16px}
+  .cs-faq summary{padding:19px 0}
+  .cs-panel{padding:32px 22px 24px}
+}
+@media(max-width:420px){
+  .cs-kicker{font-size:9px;gap:8px}
+  .cs-actions{gap:14px}
+  .cs-actions .b{padding:15px 11px}
+  .cs-actions :is(.b,.cs-jump){gap:8px;letter-spacing:.04em}
+  .cs-service{grid-template-columns:26px 1fr auto;gap:9px 12px}
+  .cs-icon{width:26px}
+  .cs-service h3{margin-top:0;font-size:21px}
+  .cs-dialog .b,.cs-email{padding:15px 9px;gap:8px;font-size:11px}
+}
+@media(max-width:355px){
+  .cs-actions{gap:8px}
+  .cs-actions .b{width:100%;justify-content:center}
+  .cs-jump{justify-content:center;width:100%}
+  .cs-kicker::before{display:none}
+  .cs-dialog label{font-size:14px}
+  .cs-panel{padding-inline:16px}
+  .cs-service div{grid-column:1/-1}
+  .cs-icon{display:none}
+  .cs-fee{grid-column:1/3}
+}
+@media(max-height:675px){
+  .cs-panel{padding-block:24px}
+  .cs-dialog h2{margin:12px 0 16px;font-size:clamp(34px,8.7vw,44px)}
+  .cs-dialog label{margin-top:14px}
+  #cs-instructions{margin-block:14px;font-size:14px}
+  .cs-dialog textarea{height:74px}
+}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .cs-dialog[open]{animation:cs-enter .28s var(--ease)}
+  @keyframes cs-enter{from{opacity:.2;transform:translateY(12px)}}
+}
