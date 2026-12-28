@@ -80,6 +80,7 @@
   const cf=$('contactForm');
   if(cf){
     const note=$('contactNote');
+    if(new URLSearchParams(location.search).get('topic')==='consultation') cf.elements.topic.value='Consultation enquiry';
     cf.addEventListener('submit',async e=>{
       e.preventDefault();
       const f=n=>(cf.elements[n].value||'').trim();
@@ -93,6 +94,7 @@
       const btn=cf.querySelector('button[type=submit]');
       if(btn.disabled) return;
       const onAccepted=window.btConversions?.contactSubmitted;
+      const consultation=f('topic')==='Consultation enquiry';
       btn.disabled=true; note.className='sp-form__note'; note.textContent='Sending...';
       try{
         await sendWebsiteForm({name:f('name'),email:f('email'),phone:f('phone')||'-',about:f('topic'),message:f('message'),
@@ -100,7 +102,7 @@
         note.className='sp-form__note ok';
         note.textContent='Thank you, '+f('name').split(' ')[0]+'. Your message has been sent. Benjamin will reply to '+f('email')+'.';
         cf.reset();
-        onAccepted?.();
+        onAccepted?.(consultation);
       }catch(err){
         note.className='sp-form__note err';
         note.textContent='Sorry, that did not go through. Please try again, or email '+TO+'.';

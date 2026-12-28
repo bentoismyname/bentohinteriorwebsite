@@ -15,6 +15,18 @@
 
   function gtag() { window.dataLayer.push(arguments); }
 
+  // Keep query strings out of GA4. Only pass the four known business domains.
+  function referralCampaign() {
+    const businesses = ['beforekey.sg', 'm2decor.com', 'm2dcarpentry.com', 'thecardboardclinic.com'];
+    const query = new URLSearchParams(location.search);
+    const source = query.get('utm_source');
+    if (businesses.includes(source) && query.get('utm_medium') === 'referral' &&
+        query.get('utm_campaign') === 'benjamin_network') {
+      return { campaign_source: source, campaign_medium: 'referral', campaign_name: 'benjamin_network' };
+    }
+    return {};
+  }
+
   // Carry just the canonical path across one same-tab trip to a form. Capture
   // before the site's shutter transition intercepts internal navigation.
   document.addEventListener('click', event => {
@@ -59,17 +71,26 @@
 
   // Forms capture the callback at submission. Check consent again when it succeeds.
   const conversions = Object.freeze({
-    contactSubmitted: () => record('contact_form_submit', formSource),
+    contactSubmitted: (consultation) => {
+      record('contact_form_submit', formSource);
+      // Subset of accepted contacts. Keep it out of the key-event total.
+      if (consultation === true) record('consultation_form_submit', formSource);
+    },
     ebookSignup: () => record('ebook_signup', formSource)
   });
 
-  function trackWhatsApp(event) {
+  function trackContactClick(event) {
     if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
     const link = event.target.closest('a[href]');
-    if (link && link.hostname === 'wa.me') record('whatsapp_click');
+    if (!link) return;
+    if (link.hostname === 'wa.me') record('whatsapp_click');
+    if (page.pathname === '/consultations' && link.protocol === 'mailto:' &&
+        (link.id === 'cs-email' || link.hasAttribute('data-session'))) {
+      record('consultation_email_click');
+    }
   }
-  document.addEventListener('click', trackWhatsApp);
-  document.addEventListener('auxclick', trackWhatsApp);
+  document.addEventListener('click', trackContactClick);
+  document.addEventListener('auxclick', trackContactClick);
 
   function readChoice() {
     try { return localStorage.getItem(preferenceKey); }
@@ -101,7 +122,7 @@
       page_referrer: document.referrer ? new URL(document.referrer).origin + '/' : ''
     });
     gtag('js', new Date());
-    gtag('config', measurementId);
+    gtag('config', measurementId, referralCampaign());
     const tag = document.createElement('script');
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
@@ -123,7 +144,7 @@
   notice.setAttribute('aria-labelledby', 'analytics-heading');
   notice.innerHTML = `
     <h2 id="analytics-heading">Analytics cookies</h2>
-    <p>May we use Google Analytics to measure visits, WhatsApp clicks, enquiries and ebook signups?
+    <p>May we use Google Analytics to measure visits, referring websites, WhatsApp and email clicks, enquiries and ebook signups?
     Change your choice in the footer. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></p>
     <div><button type="button" value="no">Decline</button><button type="button" value="yes">Allow</button></div>`;
   notice.hidden = true;
