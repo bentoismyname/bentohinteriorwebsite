@@ -83,6 +83,11 @@
     if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
     const link = event.target.closest('a[href]');
     if (!link) return;
+    const business = new Map([
+      ['www.beforekey.sg','beforekey'], ['www.m2decor.com','m2decor'],
+      ['www.m2dcarpentry.com','carpentry'], ['www.thecardboardclinic.com','clinic']
+    ]).get(link.hostname);
+    if (business && link.protocol === 'https:') record('bt_out_' + business);
     if (link.hostname === 'wa.me') record('whatsapp_click');
     if (page.pathname === '/consultations' && link.protocol === 'mailto:' &&
         (link.id === 'cs-email' || link.hasAttribute('data-session'))) {
