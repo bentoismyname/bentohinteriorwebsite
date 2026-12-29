@@ -64,13 +64,12 @@
     requestAnimationFrame(follow);
   }
 
-  /* Website forms use FormSubmit to email Benjamin at bentohint@gmail.com.
-     The very first message makes FormSubmit email Benjamin an "Activate" link; after he clicks it, every message arrives. */
+  /* The delivery service selects the recipient for each form. */
   const TO='bentohint@gmail.com';
   async function sendWebsiteForm(data){
-    const response=await fetch('https://formsubmit.co/ajax/'+TO,{
+    const response=await fetch('https://script.google.com/macros/s/AKfycbyMagAbCQOmK_LWELgAkPPdlyezDBg0LSmsa9AChkuUcqI3sPFf_Om2n9D0_6MkkBFFdA/exec?site=benjamin',{
       method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      headers:{'Content-Type':'text/plain;charset=UTF-8','Accept':'application/json'},
       body:JSON.stringify({...data,_template:'table'})
     });
     const result=await response.json().catch(()=>({}));
@@ -93,7 +92,7 @@
       if(f('_honey')) return;                                    // hidden field only bots fill in
       const btn=cf.querySelector('button[type=submit]');
       if(btn.disabled) return;
-      const onAccepted=window.btConversions?.contactSubmitted;
+      const onAccepted=f('name')==='BT Delivery TEST 291226'?null:window.btConversions?.contactSubmitted;
       const consultation=f('topic')==='Consultation enquiry';
       btn.disabled=true; note.className='sp-form__note'; note.textContent='Sending...';
       try{

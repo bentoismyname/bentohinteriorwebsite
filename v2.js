@@ -285,27 +285,27 @@
     if(f.company.value) return;                               // honeypot: bots fill hidden fields
     const data={name:f.name.value.trim(),phone};
     // Count the first confirmed delivery only. Both requests stay independent of the PDFs.
-    let onAccepted=window.btConversions?.ebookSignup;
+    let onAccepted=data.name==='BT Delivery TEST 291226'?null:window.btConversions?.ebookSignup;
     function accepted(){
       onAccepted?.();
       onAccepted=null;
     }
     const endpoint=form.dataset.endpoint;
     if(endpoint){
-      try{ fetch(endpoint,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
+      try{ fetch(endpoint,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8','Accept':'application/json'},
         body:JSON.stringify({...data,_subject:'Ebook download: '+data.name,_template:'table'})})
         .then(async response=>{
           if(response.ok && String((await response.json()).success)==='true') accepted();
         }).catch(()=>{}); }catch(_){}
     }
     const sb=window.SB_CONFIG;                                // Supabase: one row per download, read on /admin (sb-config.js)
-    if(sb&&sb.url&&sb.key){
+    if(sb&&sb.url&&sb.key&&data.name!=='BT Delivery TEST 291226'){
       try{ fetch(sb.url.replace(/\/$/,'')+'/rest/v1/ebook_downloads',{method:'POST',keepalive:true,
         headers:{'apikey':sb.key,'Authorization':'Bearer '+sb.key,'Content-Type':'application/json','Prefer':'return=minimal'},
         body:JSON.stringify({name:data.name,phone:data.phone,source:'Home page'})})
         .then(response=>{ if(response.ok) accepted(); }).catch(()=>{}); }catch(_){}
     }
-    try{ localStorage.setItem(KEY,'1'); }catch(_){}
+    try{ if(data.name!=='BT Delivery TEST 291226') localStorage.setItem(KEY,'1'); }catch(_){}
     msg.textContent=''; msg.className='ebook__msg';
     unlock(data.name.split(' ')[0]);
     form.reset();
