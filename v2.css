@@ -1170,3 +1170,9 @@ a.b--black,button.b--black,.b--black{background:var(--m2d);border-color:var(--m2
     .hd:not(.open) .hd__nav{visibility:hidden}
   }
 }
+
+/* footer credit, right of the copyright line (user, 2027-01-02). Only the word BrillianceTech is a link. */
+.ft__credit{margin:0 0 0 auto;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9a9a9a}
+.ft__credit a{color:#ccc;text-decoration:underline;text-underline-offset:4px}
+.ft__credit a:hover,.ft__credit a:focus-visible{color:var(--wh)}
+@media (max-width:900px){.ft__credit{margin-left:0}}
